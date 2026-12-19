@@ -93,7 +93,7 @@ def offer_block(p):
         extra = ""
         if p["status"] == "request":
             extra = '<label for="site-%s">Your website</label><input id="site-%s" type="url" name="site" placeholder="https://yourbusiness.com">' % (p["slug"], p["slug"])
-        act = ('<form class="g-form" data-lead="%s" data-kind="%s" novalidate>' % (p["slug"], p["status"]) + extra + (WHO % (p["slug"], p["slug"])) +
+        act = ('<form class="g-form" data-lead="%s" data-kind="%s" novalidate>' % (p["slug"], p["status"]) + extra +
                '<label for="em-%s">Your email</label><div class="g-inline"><input id="em-%s" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>'
                '<input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">%s</button></div>'
                '<p class="g-msg" role="status" aria-live="polite"></p></form>' % (p["slug"], p["slug"], E(p["cta"])))
@@ -160,7 +160,7 @@ def guide_page(g, i):
     <p class="g-crumbs"><a href="/guides/">Free guides</a> / {E(g['short'])}</p>
     <h1 class="g-h1 g-h1-s">{E(g['title'])}</h1>
     <p class="g-lead">{E(g['desc'])}</p>
-    <form class="g-form" data-lead="guide-{g['slug']}" data-kind="updates" novalidate>{WHO % ("g", "g")}<label for="em-g">Get guides picked for you by email</label><div class="g-inline"><input id="em-g" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Join free</button></div><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">Free gift when you join: the One-Click Shortcuts app.</p></form>
+    <form class="g-form" data-lead="guide-{g['slug']}" data-kind="updates" novalidate><label for="em-g">Get guides picked for you by email</label><div class="g-inline"><input id="em-g" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Join free</button></div><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">Free gift when you join: the One-Click Shortcuts app.</p></form>
   </section>
   <article class="g-reader" data-reader>
     <div class="g-steps-wrap">{''.join(steps)}</div>

@@ -21,22 +21,40 @@
     var f = e.target; if(!f.matches('form[data-lead]')) return; e.preventDefault();
     var em = f.querySelector('input[type=email]'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button[type=submit]');
     if(!okEmail(em.value.trim())){ msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
-    var site = f.querySelector('input[name=site]'), who = f.querySelector('select[name=who]');
-    if(who && !who.value){ msg.textContent = 'Pick the one that fits you best, so we send only what helps.'; who.focus(); return; }
-    var seg = who ? who.value : '';
+    var site = f.querySelector('input[name=site]'), seg = '';
     var intent = f.dataset.lead, kind = f.dataset.kind;
     btn.disabled = true; msg.textContent = 'Saving…';
-    lead({email: em.value.trim(), intent: intent + (seg ? '|segment=' + seg : ''), website: (f.querySelector('.g-hp')||{}).value || '',
-          message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')') + (seg ? ' · segment=' + seg : '')})
+    var seenList = ''; try{ seenList = JSON.parse(localStorage.getItem('swv_seen') || '[]').join(','); }catch(e){}
+    lead({email: em.value.trim(), intent: intent + (seenList ? '|viewed=' + seenList.slice(0, 200) : ''), website: (f.querySelector('.g-hp')||{}).value || '',
+          message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')') })
       .then(function(j){
         if(j && j.ok){
           msg.textContent = kind === 'request' ? 'Thank you. Your request is in, and a person reads every one.' : (kind === 'private' ? 'You are on the waitlist.' : 'You are in. Watch your inbox.');
           track('Lead', {content_name: intent});
+          listen(f, em.value.trim(), intent);
           var after = f.closest('.g-offer') && f.closest('.g-offer').querySelector('.g-after'); if(after) after.hidden = false;
         } else { btn.disabled = false; msg.textContent = (j && j.error) || 'That did not go through. Please try again.'; }
       })
       .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; });
   });
+
+  /* listen first: after sign-up, the guide asks one open question. A/B test: half see an open question (A),
+     half see one tap (B). The answer, plus which guides and tools they open later, sets their newsletter track. */
+  var variant; try{ variant = localStorage.getItem('swv_ab_listen'); if(!variant){ variant = Math.random() < .5 ? 'A' : 'B'; localStorage.setItem('swv_ab_listen', variant); } }catch(e){ variant = 'A'; }
+  function listen(f, email, intent){
+    if(f.dataset.listened) return; f.dataset.listened = '1';
+    var w = document.createElement('div'); w.className = 'g-listen';
+    if(variant === 'A'){
+      w.innerHTML = '<p class="g-listen-q">Welcome in. One question, so we only send you what helps: what are you working on right now?</p><textarea rows="2" maxlength="500" placeholder="For example: I make cooking videos and want more views"></textarea><button type="button" class="g-btn quiet">Send</button>';
+    } else {
+      w.innerHTML = '<p class="g-listen-q">Welcome in. Which is closest to you?</p><div class="g-chips">' + ['I make videos','I need videos made','I do SEO or video work for clients','I need more website visitors','I run AI agents'].map(function(c){ return '<button type="button" class="g-chip">' + c + '</button>'; }).join('') + '</div>';
+    }
+    f.appendChild(w);
+    function send(answer){ lead({email: email, intent: 'listen:' + intent + '|ab=' + variant, message: 'Listening answer (' + variant + '): ' + answer}).then(function(){ w.innerHTML = '<p class="g-listen-q">Thank you. Your emails will be built around that.</p>'; track('CompleteRegistration', {ab: variant}); }).catch(function(){}); }
+    w.addEventListener('click', function(e){ var c = e.target.closest('.g-chip'); if(c){ send(c.textContent); return; } var b = e.target.closest('.g-btn'); if(b){ var t = w.querySelector('textarea'); if(t && t.value.trim()) send(t.value.trim()); else if(t) t.focus(); } });
+  }
+  /* remember what each visitor opens, so the newsletter track follows real interest */
+  try{ var seen = JSON.parse(localStorage.getItem('swv_seen') || '[]'); var here = location.pathname.split('/').filter(Boolean).slice(-2).join('/'); if(here && seen.indexOf(here) < 0){ seen.push(here); localStorage.setItem('swv_seen', JSON.stringify(seen.slice(-30))); } }catch(e){}
 
   /* cart */
   var cart = []; try{ cart = JSON.parse(localStorage.getItem('swv_cart') || '[]'); }catch(e){}
