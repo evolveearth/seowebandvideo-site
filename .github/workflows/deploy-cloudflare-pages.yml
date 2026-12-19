@@ -1,0 +1,53 @@
+# DOES: Puts seowebandvideo.com live from this repo with no chat, sign-in or n8n in the loop. On every push to main
+#       (and on demand) it uploads the site files to the Cloudflare Pages project "seowebandvideo" as a production
+#       deployment. Cloudflare keeps every earlier deployment, so any one can be rolled back in one click.
+# IN:   GitHub secrets CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and CLOUDFLARE_ACCOUNT_ID,
+#       set once at the evolveearth organization level so every site repo shares them.
+# OUT:  a production deployment on seowebandvideo.pages.dev / seowebandvideo.com, then a live check of the home page.
+# Added 2026-12-19 by claude-opus-5-5 (5-communications thread "Unblock every site").
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-seowebandvideo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop quietly until the Cloudflare secrets exist
+        id: gate
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set yet: nothing deployed."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Copy only the site files
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude '.git' --exclude '.github' ./ /tmp/site/
+      - name: Upload to Cloudflare Pages (production)
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy /tmp/site --project-name=seowebandvideo --branch=main --commit-dirty=true
+      - name: Check the live home page answers
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          sleep 20
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://seowebandvideo.com/)
+          echo "seowebandvideo.com answered $code"
+          test "$code" = "200"
