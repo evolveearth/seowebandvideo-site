@@ -1,6 +1,0 @@
-<!DOCTYPE html><html><head><meta name="robots" content="noindex"><title>lead check</title></head><body><pre id="o">running</pre>
-<script>
-fetch('https://chat.evolveearth.com/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:'seowebandvideo',name:'Automated test',email:'test@example.com',message:'Automated test of the SEO Web and Video sign-up form by Claude on 2026-12-19. Please ignore.',intent:'test:signup-check',website:'',session_id:'test-claude-20261219',page:location.href})})
-.then(r=>r.text().then(t=>document.getElementById('o').textContent='STATUS '+r.status+' BODY '+t))
-.catch(e=>document.getElementById('o').textContent='FAILED '+e);
-</script></body></html>
