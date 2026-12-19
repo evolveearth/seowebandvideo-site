@@ -1,0 +1,89 @@
+# DOES: Puts the global blog live at /blog/ on the seven Cloudflare-hosted sites (tantricunity, poweryogadiet, oshna,
+#       hibalove, seowebandvideo, bestofmusthave, onetruedao) as its own Worker "global-blog" on <domain>/blog* routes.
+#       The chakra-sites Worker that serves every other page is never touched.
+# IN:   org secrets CLOUDFLARE_API_TOKEN (Workers Scripts Edit + Workers Routes Edit, all zones) and CLOUDFLARE_ACCOUNT_ID.
+#       Until they exist, the run says so and stops without failing.
+# OUT:  Worker "global-blog", one route per site that exists in the account, then a live check of each /blog/feed.json.
+# Added 2026-12-19 by claude-opus-5-5 (4-unity thread "Blog on every site"). Pushes from some cloud chats don't start
+# workflows, hence the schedule; a run whose version is already live stops at the check.
+name: Deploy global blog (Cloudflare sites)
+
+on:
+  push:
+    branches: [main]
+    paths: ["global-blog-worker/**", ".github/workflows/deploy-global-blog.yml"]
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: global-blog
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      SITES: "tantricunity.com poweryogadiet.com oshna.com hibalove.com seowebandvideo.com bestofmusthave.com onetruedao.com"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Cloudflare key is there and this version isn't live yet
+        id: key
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::No CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secret yet: nothing deployed."
+            echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          V=$(git log -1 --format=%h -- global-blog-worker)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(curl -s https://seowebandvideo.com/blog/version.txt)" = "$V" ]; then
+            echo "global-blog $V is already live: nothing to do."; echo "ready=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"; echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Write the Worker config with routes for the zones that exist
+        if: steps.key.outputs.ready == 'yes'
+        working-directory: global-blog-worker
+        run: |
+          for d in $SITES; do printf '%s' "${{ steps.key.outputs.version }}" > "dist/$d/blog/version.txt"; done
+          {
+            echo 'name = "global-blog"'
+            echo 'main = "worker.js"'
+            echo 'compatibility_date = "2024-11-01"'
+            echo 'workers_dev = false'
+            echo '[assets]'
+            echo 'directory = "./dist"'
+            echo 'binding = "ASSETS"'
+            echo 'routes = ['
+          } > wrangler.toml
+          n=0
+          for d in $SITES; do
+            id=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$d&account.id=$CLOUDFLARE_ACCOUNT_ID" | jq -r '.result[0].id // empty')
+            if [ -z "$id" ]; then echo "::warning::$d is not a zone in this Cloudflare account: no /blog route for it."; continue; fi
+            echo "  { pattern = \"$d/blog*\", zone_name = \"$d\" }," >> wrangler.toml
+            echo "  { pattern = \"www.$d/blog*\", zone_name = \"$d\" }," >> wrangler.toml
+            n=$((n+1))
+          done
+          echo ']' >> wrangler.toml
+          cat wrangler.toml
+          [ "$n" -gt 0 ] || { echo "::error::None of the sites is a zone in this account."; exit 1; }
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ready == 'yes'
+        with:
+          node-version: "22"
+      - name: Deploy
+        if: steps.key.outputs.ready == 'yes'
+        working-directory: global-blog-worker
+        run: npx --yes wrangler@3 deploy
+      - name: Check live
+        if: steps.key.outputs.ready == 'yes'
+        run: |
+          sleep 20; bad=0
+          for d in $SITES; do
+            code=$(curl -s -o /tmp/f.json -w '%{http_code}' "https://$d/blog/feed.json")
+            if [ "$code" = "200" ] && jq -e '.items | length > 0' /tmp/f.json >/dev/null 2>&1; then echo "OK   https://$d/blog/ ($(jq '.items|length' /tmp/f.json) posts)"
+            else echo "FAIL https://$d/blog/feed.json answered $code"; bad=1; fi
+            home=$(curl -s -o /dev/null -w '%{http_code}' "https://$d/")
+            echo "     home page https://$d/ answers $home"
+          done
+          exit $bad

@@ -1,0 +1,66 @@
+{
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "Hi Ba Love blog",
+    "home_page_url": "https://hibalove.com/blog/",
+    "feed_url": "https://hibalove.com/blog/feed.json",
+    "description": "Notes from the Hi Ba Love testnet: trust, practice and play.",
+    "items": [
+        {
+            "id": "https://hibalove.com/blog/how-to-play-on-the-hi-ba-love-testnet/",
+            "url": "https://hibalove.com/blog/how-to-play-on-the-hi-ba-love-testnet/",
+            "title": "How to Play on the Hi Ba Love Testnet",
+            "summary": "A quick guide to the Hi Ba Love testnet: pick a center, choose a door, try a small healing applet, and tell us how it felt.",
+            "content_html": "<h2>Testnet means testnet</h2>\n<p>Hi Ba Love is a playground for every center, and it is honest about being unfinished.</p>\n<p>It is a testnet. That means it is where we try new ideas before they go anywhere else. Some things will be rough. Some will break. Some will vanish next week.</p>\n<p>Nothing here is for sale. There is nothing to buy and nothing that money opens. You are not a customer. You are a fellow tester. That is exactly why it is fun.</p>\n<h2>Pick a center</h2>\n<p>The front of the site is designed as a journey from root to crown. Seven centers.</p>\n<p>Pick the one that calls you today. You do not have to start at the bottom. If your heart is heavy, go to the heart. If you feel scattered, go to the root.</p>\n<p>Trust the pull. It is usually right.</p>\n<h2>Two doors</h2>\n<p>The journey we are building gives each center two doors.</p>\n<p><strong>Experience.</strong> This is where you feel the center. Sounds, colors and sensations, made for that part of you. It also drops a few clues for what comes next.</p>\n<p><strong>Transcend.</strong> This is a small game. It asks you to show you have moved past one of that center's limits. Finish it, and the next center opens.</p>\n<p>You can go through the Experience door as many times as you like. There is no rush to transcend.</p>\n<h2>One practice per screen</h2>\n<p>Inside, the plan is a feed of small healing applets, one per screen. Swipe to the next when you are ready.</p>\n<p>Each applet is tiny on purpose. A sound to listen to. A breath to take. Something to touch, smell or taste. A question to answer out loud.</p>\n<p>Do one and stop, or do ten in a row. There is no score to chase.</p>\n<h2>Your feedback steers it</h2>\n<p>This is the most important part. When we ask how an applet felt, tell us the truth. When one lands, say so. When one feels flat or strange, say that too. Honest reactions decide which ideas grow and which ones go.</p>\n<p>A few tips before you go. Use headphones, since many applets are about sound. Find a quiet spot. Go slowly. These are small doors into something real, not content to scroll past. And if anything ever feels unsafe, leave the room. Your comfort comes first.</p>\n<p>Ready to play? Head to <a href=\"https://hibalove.com\">hibalove.com</a> and pick your first center.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "use-cases",
+                "testnet",
+                "how-it-works",
+                "play"
+            ],
+            "authors": [
+                {
+                    "name": "Hi Ba Love"
+                }
+            ]
+        },
+        {
+            "id": "https://hibalove.com/blog/seven-small-practices-one-for-each-center/",
+            "url": "https://hibalove.com/blog/seven-small-practices-one-for-each-center/",
+            "title": "Seven Small Practices, One for Each Center",
+            "summary": "Seven tiny practices you can try without a screen, one for each center from root to crown.",
+            "content_html": "<h2>How to use these</h2>\n<p>You do not need a screen to feel more alive today. Here are seven small practices, one for each center. Each one takes a few minutes. None of them needs an app.</p>\n<p>They come from the same ideas we play with on the testnet. Release, play, courage, grief, truth, vision and silence.</p>\n<p>Pick one a day. Or pick the one that makes you a little nervous. That one usually has the most to give.</p>\n<h2>The lower centers</h2>\n<p><strong>Root: stomp and shake.</strong> Stand up. Stomp your feet on the floor for thirty seconds, hard enough to feel it in your legs. Then shake your whole body loose for thirty more. Let a sound come out if it wants to. A growl is fine. Then stand still and feel your feet. Anger and fear often want to move before they can let go.</p>\n<p><strong>Sacral: dance alone.</strong> Put on one song you love. Dance to the whole thing like nobody is watching, because nobody is. No steps to get right. Just let your hips and spine lead. Notice where you hold back.</p>\n<p><strong>Solar plexus: one small dare.</strong> Do one thing today that stretches your courage a little. Ask for what you want. Say no to something you would normally accept. Wear the bright shirt. Then notice how your belly feels afterward.</p>\n<h2>Heart and throat</h2>\n<p><strong>Heart: a mirror moment.</strong> Sit with a friend. Take turns saying one thing you truly see in the other person. Not a compliment you rehearsed. Something real. \"I see how hard you try.\" \"I see you are tired.\" Then sit quietly for a breath. If you are alone, try it in front of a mirror.</p>\n<p><strong>Throat: say one true thing.</strong> Think of something true you have not said out loud. It does not have to be big. Say it to a trusted friend, or say it alone, out loud, to the open air. Hearing your own voice say it changes something.</p>\n<h2>The upper centers</h2>\n<p><strong>Third eye: the last-day question.</strong> Sit quietly and imagine this is your last day. Gently. No drama. Ask one question. What would I wish I had said, and to whom? Write down the first answer that comes. Then think about saying it this week.</p>\n<p><strong>Crown: two minutes of silence.</strong> Sit. Close your eyes. Set a timer for two minutes. Do nothing. Do not try to clear your mind. Just let it be as it is, and notice the quiet underneath it all.</p>\n<h2>Keep it light</h2>\n<p>These are meant to be playful. If one feels too heavy today, skip it and try a lighter one. If a practice brings up something big, be gentle with yourself and reach out to someone you trust.</p>\n<p>Want more like these, one per screen? Come play at <a href=\"https://hibalove.com\">hibalove.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "resources",
+                "practices",
+                "centers",
+                "play"
+            ],
+            "authors": [
+                {
+                    "name": "Hi Ba Love"
+                }
+            ]
+        },
+        {
+            "id": "https://hibalove.com/blog/why-strangers-need-a-trust-bond-to-be-real-online/",
+            "url": "https://hibalove.com/blog/why-strangers-need-a-trust-bond-to-be-real-online/",
+            "title": "Why Strangers Need a Trust Bond to Be Real Online",
+            "summary": "An idea we are testing on Hi Ba Love: a simple respect bond that makes it safer for strangers to be real with each other.",
+            "content_html": "<h2>The open door problem</h2>\n<p>The internet made it easy to reach a million strangers. It also made it very hard to feel safe with even one of them.</p>\n<p>When walking in costs nothing, and being cruel costs nothing too, the loudest people take over. The kind ones quietly leave. Most open rooms online end up that way.</p>\n<p>So the question we keep asking on Hi Ba Love is simple. What would it take for strangers to feel safe enough to be real?</p>\n<p>Real as in laughing until you cry. Crying in front of someone. Saying a true thing out loud for the first time.</p>\n<h2>A bond you can lose</h2>\n<p>One idea we are exploring is the respect bond.</p>\n<p>In this design, everyone who enters holds a small bond. Not a password. Not a profile score. A promise with something behind it.</p>\n<p>Break consent, and you lose your bond. Simple as that.</p>\n<p>It changes the room before anyone says hello. You are not walking into a crowd of strangers. You are walking into a room where everyone has already agreed to the same basic kindness, and has something to lose if they forget.</p>\n<p>Hi Ba Love uses no money at all. The bond is an idea we are still shaping, so we can learn how it feels before anything is final.</p>\n<h2>Kindness that adds up</h2>\n<p>The other half of the idea is a trust score. It is part of the design, not something running today.</p>\n<p>Every time you show up with kindness, it counts. You listen. You hold space. You keep your word. Over time that builds trust, and trust opens deeper rooms.</p>\n<p>Not because you paid. Not because you are popular. Because you have been good company.</p>\n<p>We like that. It turns safety into something you build together, instead of something enforced from above.</p>\n<h2>Seven rooms</h2>\n<p>The design we are working toward gives each center its own room.</p>\n<p>Root is a room to release rage safely. Sacral is for dance and play. Solar plexus is for dares and confidence. Heart is for grief circles and mirror dates, where you say what you truly see. Throat is a confession booth. Third eye is for vision journeys and facing your last day. Crown is silent meditation together.</p>\n<p>The idea is that you choose the room that matches what you need tonight.</p>\n<h2>What this is right now</h2>\n<p>Hi Ba Love is a testnet. A playground. Things here are experiments, and many of them will change or disappear.</p>\n<p>That is the fun of it. You get to try ideas early, play with them, and tell us what works.</p>\n<p>No promises. No catch. Just a place to test what being real with strangers could feel like.</p>\n<p>Come play at <a href=\"https://hibalove.com\">hibalove.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "notes",
+                "testnet",
+                "trust",
+                "safety"
+            ],
+            "authors": [
+                {
+                    "name": "Hi Ba Love"
+                }
+            ]
+        }
+    ]
+}

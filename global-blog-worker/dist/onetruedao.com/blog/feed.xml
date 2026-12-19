@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>One True DAO blog</title><link>https://onetruedao.com/blog/</link><atom:link href="https://onetruedao.com/blog/feed.xml" rel="self" type="application/rss+xml"/><description>Design notes from the One True DAO testnet. Play money only.</description><language>en</language><item><title>How to Try a Promise Bond on the Testnet</title><link>https://onetruedao.com/blog/how-to-try-a-promise-bond-on-the-testnet/</link><guid isPermaLink="true">https://onetruedao.com/blog/how-to-try-a-promise-bond-on-the-testnet/</guid><pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate><category>Use cases</category><description>A walk through how a visitor can explore promise bonds on the One True DAO testnet, using play money only.</description><content:encoded><![CDATA[<h2>First, what the testnet is and how to reach it</h2>
+<p>What would you promise if your word had something real behind it? The One True DAO testnet lets you find out without risking anything. It is a practice space, and it runs on play money.</p>
+<p>Nothing you put in has real value. Nothing you take out has real value. It is a demonstration of an idea, so you can feel how it works before anything real is built.</p>
+<p>That idea is the promise bond. A promise, backed by something you would lose if you broke it.</p>
+<p>The home page is built to ask what brought you here. It listens, then points you to the part of the site that fits.</p>
+<p>Some people want to understand the idea in depth. Some want to try it with their hands. If you want to try it, the testnet is your path.</p>
+<h2>Step one: pick a kind of promise</h2>
+<p>The demo is built around a few kinds of promise bonds. Each one is a different way people make commitments to each other.</p>
+<ul>
+<li>A relationship bond, where two people back their word to each other.</li>
+<li>A land bond, for an agreement about a piece of land.</li>
+<li>A work bond, for a job between a client and a contractor.</li>
+<li>A bridge bond, where two communities or networks back their word to each other.</li>
+</ul>
+<p>Pick the one that feels closest to something in your own life.</p>
+<h2>Step two: make the promise and back it</h2>
+<p>Now you write the promise in plain words. Who is promising what, to whom.</p>
+<p>Then you back it with a bond in play money, as if you were putting something real on the line. The point is to see how a bond is held, and what would happen if the promise is kept or broken.</p>
+<p>This is the heart of the idea. Trust becomes something you can see, not just something you hope for.</p>
+<h2>Step three: see how it ends</h2>
+<p>Promises end in one of two ways. Kept or broken.</p>
+<p>In the full design, independent human verifiers check what really happened. If the promise was kept, the bond goes back. If it was broken, the rules decide what happens to it. No AI makes that call.</p>
+<p>The testnet is there so you can think through both endings and see how each one feels.</p>
+<h2>Why try it at all</h2>
+<p>Trying the testnet costs you nothing. It helps you think about your own promises. Which ones you keep easily. Which ones you would want backed.</p>
+<p>It also helps the project. Every person who plays with the testnet helps show what is clear, what is confusing and what needs to change.</p>
+<p>Ready to try a promise bond with play money? Start at <a href="https://onetruedao.com/">onetruedao.com</a>.</p>]]></content:encoded></item><item><title>How to Write a Promise Someone Can Verify</title><link>https://onetruedao.com/blog/how-to-write-a-promise-someone-can-verify/</link><guid isPermaLink="true">https://onetruedao.com/blog/how-to-write-a-promise-someone-can-verify/</guid><pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate><category>Resources</category><description>A practical checklist for writing a clear promise that an independent person could check, whether on the testnet or in everyday life.</description><content:encoded><![CDATA[<h2>Why most promises fail</h2>
+<p>Most broken promises are not lies. They are just vague.</p>
+<p>"I will help you move." When? With what? For how long? Two people can agree to the same words and mean very different things. Then one of them feels let down.</p>
+<p>A promise that someone else can check has to be clear enough that a stranger could read it and say "yes, that happened" or "no, it did not." This checklist helps you write that kind of promise.</p>
+<h2>The checklist</h2>
+<p>Before you make a promise, on the One True DAO testnet or anywhere else, run through these questions.</p>
+<ul>
+<li><strong>Who</strong> is making the promise, and to whom?</li>
+<li><strong>What</strong> exactly will be done? Use words a stranger would understand.</li>
+<li><strong>By when?</strong> Give a clear time, not "soon."</li>
+<li><strong>How will anyone know?</strong> Name the proof. A photo, a document, a delivery, a signature, a finished piece of work.</li>
+<li><strong>Who checks?</strong> Pick someone independent of both sides.</li>
+<li><strong>What if it breaks?</strong> Say in advance what happens if the promise is not kept.</li>
+<li><strong>What if things change?</strong> Agree on how the promise can be changed if both sides agree.</li>
+</ul>
+<p>If you cannot answer one of these, the promise is not ready yet.</p>
+<h2>Start small</h2>
+<p>Trust grows with practice. Start with small promises you are sure you can keep. A short task. A simple delivery. A meeting you will show up for.</p>
+<p>Each kept promise adds to your record. Over time that record says more about you than any words could.</p>
+<p>On the testnet you can practice with play money, so a mistake costs you nothing but a lesson. Nothing there has real value.</p>
+<h2>Vouching for people close to you</h2>
+<p>The One True DAO design includes an idea called the chain of trust. It is part of the plan, not something you can use yet. Trust does not only run through code. It runs through people.</p>
+<p>Someone who has put up a bond can extend trust to the people closest to them. If one of those people breaks that trust, the person who vouched for them loses their bond.</p>
+<p>Before you vouch for anyone, ask yourself one honest question. Would I put my own word behind this person's word? If the answer is not a clear yes, wait.</p>
+<h2>Keep it plain</h2>
+<p>The best promises are short. One or two sentences. No fine print. No clever loopholes.</p>
+<p>If you are unsure, read your promise out loud to a friend. If they can tell you exactly what you agreed to, you wrote it well.</p>
+<p>Want to practice writing and backing a promise with play money? Start at <a href="https://onetruedao.com/">onetruedao.com</a>.</p>]]></content:encoded></item><item><title>Why We Hard-Coded Zero AI Authority Into Our Rules</title><link>https://onetruedao.com/blog/why-we-hard-coded-zero-ai-authority-into-our-rules/</link><guid isPermaLink="true">https://onetruedao.com/blog/why-we-hard-coded-zero-ai-authority-into-our-rules/</guid><pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate><category>Notes</category><description>Why the One True DAO design gives AI no authority, keeps a small frozen core with no master keys, and relies on independent human verification.</description><content:encoded><![CDATA[<h2>Good intentions are not a security plan</h2>
+<p>Many systems start with a founder who means well and holds a master key. It works fine for a while. Then the stakes rise. Someone gets pressured, hacked or tempted. The master key becomes the weak point.</p>
+<p>One True DAO is a design for a DAO, short for decentralized autonomous organization. That means a group run by shared rules written in code, not by a boss. It is designed so that no single person holds that kind of key. Not the founder. Not a developer. Not a clever piece of software.</p>
+<p>The goal is simple to say and hard to build. Rules that stay fair no matter how much money, influence or power someone has.</p>
+<h2>A small frozen core</h2>
+<p>At the center of the design is a tiny core that does not change. We call it the frozen core.</p>
+<p>It does a few things and does them the same way every time. It holds promises. It checks the math. It follows the rules that were set from the start.</p>
+<p>New features do not get stuffed inside it. They sit beside it as add-ons. If an add-on has a problem, the core is still standing.</p>
+<h2>Why AI gets no authority</h2>
+<p>AI tools are useful. They are also easy to fool, and they can be changed by whoever controls them. That makes them a door for attackers.</p>
+<p>So in this design, AI agents get essentially no authority. At most they might touch a small, limited piece of code, and maybe not even that. They cannot decide who is right. They cannot release a bond. They cannot change the rules.</p>
+<p>AI agents can still take part in agreements as a party, just like a person or a business. Being a party is not the same as being a judge.</p>
+<h2>People verify, the code keeps the record</h2>
+<p>If AI does not decide, who does? Independent third parties.</p>
+<p>Here is the basic flow. Someone makes a clear promise and backs it with a bond. When the time comes, independent human verifiers look at the real proof. If the promise was kept, the bond is released. If it was broken, the rules say what happens next.</p>
+<p>The code keeps the record and follows the rules. People check what happened in the real world.</p>
+<h2>Where this stands today</h2>
+<p>One True DAO is early. What you can try right now is a testnet, a practice version that runs on play money. Nothing you do there uses real money or has real value.</p>
+<p>The testnet is a way to see how promise bonds could feel in practice, and to help find weak spots before anything real is built on them.</p>
+<p>Want to see the idea in action? Start at <a href="https://onetruedao.com/">onetruedao.com</a>.</p>]]></content:encoded></item></channel></rss>

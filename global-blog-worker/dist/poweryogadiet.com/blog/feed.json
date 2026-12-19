@@ -1,0 +1,66 @@
+{
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "Power Yoga Diet blog",
+    "home_page_url": "https://poweryogadiet.com/blog/",
+    "feed_url": "https://poweryogadiet.com/blog/feed.json",
+    "description": "Simple food and habit guides in elemental words.",
+    "items": [
+        {
+            "id": "https://poweryogadiet.com/blog/a-simple-elemental-food-and-habit-checklist/",
+            "url": "https://poweryogadiet.com/blog/a-simple-elemental-food-and-habit-checklist/",
+            "title": "A Simple Elemental Food and Habit Checklist",
+            "summary": "A printable checklist of food and daily habits for heavy, scattered and hot days, written in plain words.",
+            "content_html": "<h2>How to use this checklist</h2>\n<p>Small food and habit changes, matched to how you feel today, add up over time. Keep this list on your fridge or in your phone. Each morning, notice which state fits you best. Heavy and slow. Fast and scattered. Hot and sharp.</p>\n<p>Then pick two or three items from that section. You do not need all of them. Small changes, repeated, do more than one big change you drop after a week.</p>\n<p>The idea is simple. If you feel heavy, go lighter. If you feel scattered, go warmer and steadier. If you feel hot, go cooler. Balance is the goal, not a label.</p>\n<h2>For heavy and slow days (Earth)</h2>\n<ul>\n<li>Eat a light breakfast, or wait until you are truly hungry.</li>\n<li>Choose warm water or ginger tea over cold drinks.</li>\n<li>Favor greens, beans, light grains and lightly cooked vegetables.</li>\n<li>Go easy on heavy dairy, fried food and big late dinners.</li>\n<li>Move early. A brisk walk counts.</li>\n<li>Get up when you wake. Long lie-ins tend to make heavy days heavier.</li>\n</ul>\n<h2>For fast and scattered days (Air)</h2>\n<ul>\n<li>Eat warm, cooked meals. Soups, stews, oats and root vegetables.</li>\n<li>Add a little healthy fat, like olive oil or butter, to cooked food.</li>\n<li>Eat at regular times, close to the same hour each day.</li>\n<li>Choose slow movement with long holds over fast routines.</li>\n<li>Keep your hands and feet warm.</li>\n<li>Put screens away for the first hour and the last hour of the day.</li>\n</ul>\n<h2>For hot and sharp days (Fire)</h2>\n<ul>\n<li>Do not skip meals.</li>\n<li>Choose cooling foods. Cucumber, leafy greens, melon, sweet fruit, coconut.</li>\n<li>Drink plenty of room temperature water.</li>\n<li>Go easy on very spicy, sour, salty and fried food.</li>\n<li>Ease off stimulating foods and drinks unless you feel very heavy and slow.</li>\n<li>Move in ways that cool you. Swimming, an easy stretch, a walk in the shade.</li>\n<li>Leave a little room in your schedule. Fire days fill up fast.</li>\n</ul>\n<h2>A weekly check-in</h2>\n<p>Once a week, look back over the last seven days. Ask yourself three plain questions.</p>\n<ul>\n<li>Which state showed up most?</li>\n<li>Which two habits helped the most?</li>\n<li>What is one thing I want to keep next week?</li>\n</ul>\n<p>Write the answers down. Over a few weeks you will start to see your own pattern. That pattern is more useful than any chart.</p>\n<p>This checklist is food and habit guidance, not medical advice. If you have a health condition, are pregnant, or take medication, talk to your doctor before you change how you eat.</p>\n<p>Want a plan built around your own pattern? Start at <a href=\"https://poweryogadiet.com/\">poweryogadiet.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "resources",
+                "checklist",
+                "elements",
+                "food-habits"
+            ],
+            "authors": [
+                {
+                    "name": "Power Yoga Diet"
+                }
+            ]
+        },
+        {
+            "id": "https://poweryogadiet.com/blog/earth-air-fire-how-to-read-your-body-before-noon/",
+            "url": "https://poweryogadiet.com/blog/earth-air-fire-how-to-read-your-body-before-noon/",
+            "title": "Earth, Air, Fire: How to Read Your Body Before Noon",
+            "summary": "A two-minute morning check using three plain words, Earth, Air and Fire, so you can change one meal or habit to fit how you feel today.",
+            "content_html": "<h2>Your body is not the same every morning</h2>\n<p>Most food plans treat every day the same. Your body does not.</p>\n<p>Some mornings you wake up heavy. Some mornings your mind runs ahead of your feet. Some mornings you feel hot and sharp before you have had a sip of water.</p>\n<p>Power Yoga Diet uses three plain words for these states. Earth, Air and Fire. They are not labels for who you are. They are a way to notice how you are right now, so you can choose what helps today.</p>\n<h2>Earth: heavy and slow</h2>\n<p>Earth mornings feel thick. You hit snooze. Your stomach still feels full from last night. Getting moving takes real effort.</p>\n<p>What tends to help on an Earth morning:</p>\n<ul>\n<li>A lighter breakfast, or a later one.</li>\n<li>Warm drinks and warming spices like ginger.</li>\n<li>Greens and light grains instead of rich, heavy food.</li>\n<li>Brisk movement early, even a short walk outside.</li>\n</ul>\n<p>The aim is to feel lighter. Not to rush yourself.</p>\n<h2>Air: fast and scattered</h2>\n<p>Air mornings feel busy inside. Thoughts jump. Hands and feet may feel cold. You might skip breakfast because you forgot, then feel shaky later.</p>\n<p>What tends to help:</p>\n<ul>\n<li>Warm, cooked food like soup, oats or root vegetables.</li>\n<li>Regular meal times, close to the same hour each day.</li>\n<li>Slow movement and long, steady holds instead of fast routines.</li>\n<li>Fewer screens in the first hour.</li>\n</ul>\n<p>The aim is to feel settled and warm.</p>\n<h2>Fire: hot and sharp</h2>\n<p>Fire mornings feel intense. You wake hungry, maybe a little short with people. Small things bother you. You feel driven, sometimes too driven.</p>\n<p>What tends to help:</p>\n<ul>\n<li>Do not skip meals. An empty stomach tends to make a fire morning sharper.</li>\n<li>Cooling foods like cucumber, leafy greens, sweet fruit and plenty of water.</li>\n<li>Go easy on very spicy, fried or sour food.</li>\n<li>Movement that cools you, like swimming or an easy stretch, instead of a hard sprint.</li>\n</ul>\n<p>The aim is to cool down without losing your spark.</p>\n<h2>A two-minute check before noon</h2>\n<p>Before your first meal, ask three questions. Do I feel heavy? Do I feel scattered? Do I feel hot?</p>\n<p>Pick the one that fits best and change one thing. One meal. One drink. One walk. That is enough for today.</p>\n<p>Most people are a mix, and the mix shifts with sleep, weather and stress. That is normal. Over time the goal is balance. Lighter when heavy. Steadier when scattered. Cooler when hot.</p>\n<p>This is food and habit guidance, not medical advice. If you have a health condition, talk to your doctor before you change how you eat.</p>\n<p>Want a plan that reads these states with you? Start at <a href=\"https://poweryogadiet.com/\">poweryogadiet.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "notes",
+                "elements",
+                "morning",
+                "food-habits"
+            ],
+            "authors": [
+                {
+                    "name": "Power Yoga Diet"
+                }
+            ]
+        },
+        {
+            "id": "https://poweryogadiet.com/blog/how-power-yoga-diet-listens-before-it-recommends/",
+            "url": "https://poweryogadiet.com/blog/how-power-yoga-diet-listens-before-it-recommends/",
+            "title": "How Power Yoga Diet Listens Before It Recommends",
+            "summary": "A walk through how Power Yoga Diet is built to listen first, from one simple question to food and habit ideas that fit how you feel.",
+            "content_html": "<h2>Why the site asks before it answers</h2>\n<p>Many diet sites hand you a plan before they know anything about you. Power Yoga Diet is being built the other way. It listens first.</p>\n<p>The idea is simple. No food is recommended until the site has a sense of how you feel and where in your body you feel it.</p>\n<p>You do not need to know your type. You do not need to learn any special words. The site is designed to work that out with you, one small step at a time.</p>\n<h2>Step one: one simple question</h2>\n<p>The front page we are building starts with one question and three colored answers. One color for air, one for fire and one for water.</p>\n<p>You pick the one that feels closest today. There is no wrong answer, and you can change it.</p>\n<p>The color you choose becomes your path through the rest of the site.</p>\n<h2>Step two: go deeper, one center at a time</h2>\n<p>Your color opens into a column you can explore. Here the site asks about different parts of you.</p>\n<p>Your mind might feel airy and restless. Your stomach might feel heavy. Your chest might feel warm and tight. These are different states in different places, and that is normal.</p>\n<p>You zoom in on the center that matters most to you right now. No long pages to scroll. You go deeper only where you want to.</p>\n<h2>Step three: ideas that fit you</h2>\n<p>Once the site has listened, it responds with food and habit ideas that move you toward balance. Lighter if you feel heavy. Warmer and steadier if you feel scattered. Cooler if you feel hot.</p>\n<p>Beside that, we are building a marketplace you can zoom into, with products, services and practitioners matched to what you shared. The plan is that you can then subscribe by email, so what you receive stays filtered to your own pattern.</p>\n<h2>What it will not do</h2>\n<p>It will not put you in a box. A state is how you are today, not who you are forever.</p>\n<p>It will not use words you have never heard. Everything is in plain English.</p>\n<p>It will not give medical advice. Power Yoga Diet offers food and habit guidance. If you have a health condition, talk to your doctor before you change how you eat.</p>\n<p>Want to see where it stands today? Start at <a href=\"https://poweryogadiet.com/\">poweryogadiet.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "use-cases",
+                "how-it-works",
+                "elements",
+                "meal-plan"
+            ],
+            "authors": [
+                {
+                    "name": "Power Yoga Diet"
+                }
+            ]
+        }
+    ]
+}

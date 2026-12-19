@@ -1,0 +1,66 @@
+{
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "Best of Must Have blog",
+    "home_page_url": "https://bestofmusthave.com/blog/",
+    "feed_url": "https://bestofmusthave.com/blog/feed.json",
+    "description": "How we choose, test and list what is worth having.",
+    "items": [
+        {
+            "id": "https://bestofmusthave.com/blog/before-you-buy-a-short-checklist-for-choosing-anything-online/",
+            "url": "https://bestofmusthave.com/blog/before-you-buy-a-short-checklist-for-choosing-anything-online/",
+            "title": "Before You Buy: A Short Checklist for Choosing Anything Online",
+            "summary": "A practical checklist to cut through fake reviews and copied lists so you can choose a product or course with confidence.",
+            "content_html": "<h2>Start with the need, not the product</h2>\n<p>The best purchase starts before you open a single store page. Write one sentence first. What problem should this solve?</p>\n<p>\"I need a warm jacket\" is a product. \"I get cold on early morning walks and hate bulky layers\" is a need. The second sentence makes the choice much easier, because now you know what to look for and what to skip.</p>\n<p>Also write down your limits. Your budget. When you need it by. Any size or space limits.</p>\n<h2>Read reviews the smart way</h2>\n<p>Star ratings alone tell you very little. Use the reviews like a detective.</p>\n<ul>\n<li>Skip the five-star and one-star reviews first. Read the three-star ones. They tend to be the most balanced.</li>\n<li>Look for details only a real user would know. How it feels after a month. What broke. What surprised them.</li>\n<li>Watch for many reviews posted close together in similar words.</li>\n<li>Search for the product name plus \"problem\" or \"returned\" to see the other side.</li>\n</ul>\n<h2>Check the list you are reading</h2>\n<p>Not all product lists are equal. Ask a few questions about the list itself.</p>\n<ul>\n<li>Does the writer explain why each item is there?</li>\n<li>Do they name at least one weakness for each pick?</li>\n<li>Does the list show the same items as every other list you have seen?</li>\n<li>Is it clear who the item is right for, and who it is wrong for?</li>\n</ul>\n<p>A list that only praises is a sales page, not a guide.</p>\n<h2>Before you click buy</h2>\n<ul>\n<li>Check the return or exchange policy on the store page.</li>\n<li>Confirm the shipping time against the date you need it.</li>\n<li>Compare the total price after shipping and fees, not just the item price.</li>\n<li>Look at the seller, not just the product. A great product from a careless seller can still go wrong.</li>\n<li>If it is a course or digital product, look for a sample, preview or clear outline first.</li>\n</ul>\n<h2>After it arrives</h2>\n<p>Give it a fair test. Use it the way you planned to, for long enough to know. Note what helps and what does not. If something is wrong, contact the seller early, while you are still inside the return window.</p>\n<p>If it truly helped, tell others in a review with real details. That is how good things rise and weak things fade. It makes the next person's choice easier.</p>\n<p>We are building lists that follow these same rules. Watch them grow at <a href=\"https://bestofmusthave.com/\">bestofmusthave.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "resources",
+                "checklist",
+                "buying-guide",
+                "reviews"
+            ],
+            "authors": [
+                {
+                    "name": "Best of Must Have"
+                }
+            ]
+        },
+        {
+            "id": "https://bestofmusthave.com/blog/how-to-turn-a-filter-into-your-own-monthly-shortlist/",
+            "url": "https://bestofmusthave.com/blog/how-to-turn-a-filter-into-your-own-monthly-shortlist/",
+            "title": "How to Turn a Filter Into Your Own Monthly Shortlist",
+            "summary": "How Best of Must Have is built to work: choose a big filter, get a shortlist of the best matches, and subscribe to that filter as a monthly email.",
+            "content_html": "<h2>Start with what you actually need</h2>\n<p>Most shopping sites start with a search box and a wall of products. Best of Must Have is being built to start by listening.</p>\n<p>Before it shows you anything, it asks what you are looking for. Not just a product name. The need behind it. A gift for someone. A tool for a project. Something that helps you feel better.</p>\n<p>That first answer is your big filter.</p>\n<h2>Narrow it down with filters</h2>\n<p>From there you narrow things down with more filters. Some are simple, like size, shape or color. Some are about timing, like a holiday, a birthday or how fast it ships. Some are about trust, like what other people voted for or said actually helped them.</p>\n<p>We are also planning marketplaces for each energy center of the body, with separate versions for men and women. If you know which part of your life feels out of balance, you will be able to start there.</p>\n<p>Each set of filters you choose becomes its own small marketplace.</p>\n<h2>Get a real shortlist</h2>\n<p>Once your filters are set, the site gathers the best matches it can find. The goal is a strong shortlist, not an endless page.</p>\n<p>Luxury picks sit next to simple ones. Physical products sit next to digital ones, courses and e-products. Each item should explain why it is there.</p>\n<p>If nothing fits your filters well, the aim is to keep looking for better matches instead of filling the space with weak ones.</p>\n<h2>Subscribe to your filter, not to spam</h2>\n<p>Here is the part most people do not expect. The plan is that you can subscribe to the filter itself.</p>\n<p>Instead of a general newsletter, you get the results for your own filters by email once a month. Retreat ideas for couples. Tools for a hobby. Gifts for a certain kind of person. Whatever you set up.</p>\n<p>The subscribe button stays small. Use it only if you want it. If your needs change, change your filters, and next month's email changes with them.</p>\n<h2>Share what helped</h2>\n<p>Each filter view is meant to have its own link. If you found something useful, you can share that exact shortlist with a friend. They see the same filtered marketplace you saw, with no need to explain how you narrowed it down.</p>\n<p>That is the whole flow. Tell us what you need. Narrow it down. Get a shortlist. Keep getting it if you like it.</p>\n<p>Want to see where it stands today? Start at <a href=\"https://bestofmusthave.com/\">bestofmusthave.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "use-cases",
+                "how-it-works",
+                "filters",
+                "marketplaces"
+            ],
+            "authors": [
+                {
+                    "name": "Best of Must Have"
+                }
+            ]
+        },
+        {
+            "id": "https://bestofmusthave.com/blog/why-we-test-every-tool-before-we-list-it/",
+            "url": "https://bestofmusthave.com/blog/why-we-test-every-tool-before-we-list-it/",
+            "title": "Why Our Lists Are Short, Honest and Built to Learn",
+            "summary": "The standards Best of Must Have is built on: fewer items, plain verdicts, a tradeoff named for each pick, and lists that drop what does not actually help.",
+            "content_html": "<h2>The problem with most product lists</h2>\n<p>Buying something simple online should not take an evening. Yet it often does.</p>\n<p>You search. You find ten lists that all show the same ten items. Many read like they were copied from the product page. Some were written by people who never opened the box.</p>\n<p>So you end up guessing. Best of Must Have exists to make that guess smaller. Here are the standards we are building it on.</p>\n<h2>Fewer items, plain verdicts</h2>\n<p>We would rather show you a short list we can stand behind than a long list we cannot explain.</p>\n<p>Every item has to answer one simple question. Does it actually help the person who buys it? Not does it sell. Not is it trending. Does it help.</p>\n<p>When an item makes a list, the goal is to tell you why in plain words. A shorter list also respects your time. You can read it in a minute, compare a few real options and get back to your day.</p>\n<h2>Every pick should come with its tradeoff</h2>\n<p>Nothing is perfect. A list that only praises is not telling you the whole story.</p>\n<p>So next to the reason an item is kept, we want to name its weak spot. Maybe it is heavier than you expect. Maybe it takes time to learn. Maybe it is great for one kind of person and wrong for another.</p>\n<p>Knowing the catch up front helps you decide faster. It also saves you from the most common regret in online shopping: finding out the catch only after the box arrives.</p>\n<h2>Lists that keep learning</h2>\n<p>A list is not finished the day it goes up. People use things. Some keep helping. Some stop.</p>\n<p>We are building our lists to learn from what actually helps, not just from what sells. Items that keep helping stay. Items that stop helping should be retired, even if they were popular. Where we can, we want to try things before we recommend them, because a recommendation should be earned.</p>\n<h2>Why this matters to us</h2>\n<p>Best of Must Have starts by listening. We want to understand what you need before we show you anything, then show the best options we can find for that need.</p>\n<p>Your trust is worth more to us than any single sale.</p>\n<p>Want to see the lists as they grow? Start at <a href=\"https://bestofmusthave.com/\">bestofmusthave.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "notes",
+                "curation",
+                "how-we-choose",
+                "standards"
+            ],
+            "authors": [
+                {
+                    "name": "Best of Must Have"
+                }
+            ]
+        }
+    ]
+}
