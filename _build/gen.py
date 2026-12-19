@@ -69,6 +69,11 @@ def page(path, title, desc, body, ld, section=""):
     with open(os.path.join(d, "index.html"), "w") as f:
         f.write(full)
 
+WHO = ('<label for="who-%s">Which fits you best?</label><select id="who-%s" name="who" class="g-select" required>'
+       '<option value="">Pick one</option><option value="creates-video">I make videos</option><option value="needs-video">I need videos made</option>'
+       '<option value="optimizes-video">I grow other people\'s videos</option><option value="does-seo">I do SEO for clients</option>'
+       '<option value="needs-seo">I need more website visitors</option><option value="runs-ai-agents">I run AI agents</option><option value="other">Something else</option></select>')
+
 def ladder(exclude):
     """What a new subscriber is offered next (the bait ladder)."""
     order = ["one-click-shortcuts", "prompt-ladder", "ai-drag-bridge", "ai-powertoys", "coworker-harness", "ai-agent-teams-course"]
@@ -88,10 +93,10 @@ def offer_block(p):
         extra = ""
         if p["status"] == "request":
             extra = '<label for="site-%s">Your website</label><input id="site-%s" type="url" name="site" placeholder="https://yourbusiness.com">' % (p["slug"], p["slug"])
-        act = ('<form class="g-form" data-lead="%s" data-kind="%s" novalidate>%s<label for="em-%s">Your email</label>'
-               '<div class="g-inline"><input id="em-%s" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>'
+        act = ('<form class="g-form" data-lead="%s" data-kind="%s" novalidate>' % (p["slug"], p["status"]) + extra + (WHO % (p["slug"], p["slug"])) +
+               '<label for="em-%s">Your email</label><div class="g-inline"><input id="em-%s" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>'
                '<input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">%s</button></div>'
-               '<p class="g-msg" role="status" aria-live="polite"></p></form>') % (p["slug"], p["status"], extra, p["slug"], p["slug"], E(p["cta"]))
+               '<p class="g-msg" role="status" aria-live="polite"></p></form>' % (p["slug"], p["slug"], E(p["cta"])))
     return act
 
 def product_page(p):
@@ -155,7 +160,7 @@ def guide_page(g, i):
     <p class="g-crumbs"><a href="/guides/">Free guides</a> / {E(g['short'])}</p>
     <h1 class="g-h1 g-h1-s">{E(g['title'])}</h1>
     <p class="g-lead">{E(g['desc'])}</p>
-    <form class="g-form" data-lead="guide-{g['slug']}" data-kind="updates" novalidate><label for="em-g">Get the next guide by email</label><div class="g-inline"><input id="em-g" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Join free</button></div><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">Free gift when you join: the One-Click Shortcuts app.</p></form>
+    <form class="g-form" data-lead="guide-{g['slug']}" data-kind="updates" novalidate>{WHO % ("g", "g")}<label for="em-g">Get guides picked for you by email</label><div class="g-inline"><input id="em-g" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Join free</button></div><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">Free gift when you join: the One-Click Shortcuts app.</p></form>
   </section>
   <article class="g-reader" data-reader>
     <div class="g-steps-wrap">{''.join(steps)}</div>

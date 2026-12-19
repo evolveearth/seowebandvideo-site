@@ -21,11 +21,13 @@
     var f = e.target; if(!f.matches('form[data-lead]')) return; e.preventDefault();
     var em = f.querySelector('input[type=email]'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button[type=submit]');
     if(!okEmail(em.value.trim())){ msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
-    var site = f.querySelector('input[name=site]');
+    var site = f.querySelector('input[name=site]'), who = f.querySelector('select[name=who]');
+    if(who && !who.value){ msg.textContent = 'Pick the one that fits you best, so we send only what helps.'; who.focus(); return; }
+    var seg = who ? who.value : '';
     var intent = f.dataset.lead, kind = f.dataset.kind;
     btn.disabled = true; msg.textContent = 'Saving…';
-    lead({email: em.value.trim(), intent: intent, website: (f.querySelector('.g-hp')||{}).value || '',
-          message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')')})
+    lead({email: em.value.trim(), intent: intent + (seg ? '|segment=' + seg : ''), website: (f.querySelector('.g-hp')||{}).value || '',
+          message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')') + (seg ? ' · segment=' + seg : '')})
       .then(function(j){
         if(j && j.ok){
           msg.textContent = kind === 'request' ? 'Thank you. Your request is in, and a person reads every one.' : (kind === 'private' ? 'You are on the waitlist.' : 'You are in. Watch your inbox.');
