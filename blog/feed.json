@@ -1,0 +1,66 @@
+{
+    "version": "https://jsonfeed.org/version/1.1",
+    "title": "SEO Web and Video blog",
+    "home_page_url": "https://seowebandvideo.com/blog/",
+    "feed_url": "https://seowebandvideo.com/blog/feed.json",
+    "description": "Search and video guides that help the right people find you.",
+    "items": [
+        {
+            "id": "https://seowebandvideo.com/blog/how-one-long-video-can-feed-a-month-of-search-traffic/",
+            "url": "https://seowebandvideo.com/blog/how-one-long-video-can-feed-a-month-of-search-traffic/",
+            "title": "How One Long Video Can Feed a Month of Search Traffic",
+            "summary": "A simple monthly method: answer one real customer question in a long video, then turn it into short clips with their own titles, descriptions and tags.",
+            "content_html": "<h2>You do not need to post from scratch every day</h2>\n<p>Many small business owners burn out on video. Somebody told them to post every day. So they try, run out of ideas, and stop.</p>\n<p>There is a calmer way. Record one longer video a month. Then turn it into many short pieces, each one made to be found in search.</p>\n<p>This is a method, not a promise. Results depend on your topic, your audience and how often you keep at it. But it gives you a steady rhythm that is easy to keep.</p>\n<h2>Step one: pick one real question</h2>\n<p>Start with the questions your customers already ask. The ones you answer on the phone every week. The ones people type into a search bar before they hire someone like you.</p>\n<p>Write down five of them. Pick one for this month.</p>\n<p>A real question beats a clever topic. People search for answers, not for slogans.</p>\n<h2>Step two: record one clear, long answer</h2>\n<p>Sit down once. Answer the question honestly and fully, straight to the camera. No fluff.</p>\n<p>Break the answer into clear parts as you talk. Say out loud what each part covers. Those parts become chapters in the long video, and they make the next step easy.</p>\n<p>Ten to twenty minutes is plenty for most questions. Longer is fine if the topic needs it.</p>\n<h2>Step three: cut it into short clips</h2>\n<p>Each chapter can become its own short clip. One clip, one idea. Trim the start so it opens with the point, not the warm up.</p>\n<p>Give every clip its own:</p>\n<ul>\n<li>Title that matches how people search for that one idea.</li>\n<li>Description that says plainly what the viewer will learn.</li>\n<li>Tags and keywords for that specific idea.</li>\n<li>Captions, so it works with the sound off.</li>\n</ul>\n<p>Then spread the clips across the month on the platforms your customers use. Each clip points back to the full video or your website.</p>\n<h2>Step four: let the pieces work together</h2>\n<p>Now you have one long video for people who want depth, and many short clips for people who are just discovering you. Search engines and viewers can find you from many doors instead of one.</p>\n<p>Next month, pick the next question and do it again. After a few months you have a library that answers what your customers actually ask.</p>\n<p>This is the core package we are building SEO Web and Video around. One long video becomes many short clips, each ready to be found in search.</p>\n<p>Want to see what we are building for this? Start at <a href=\"https://seowebandvideo.com/\">seowebandvideo.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "notes",
+                "video-seo",
+                "repurposing",
+                "method"
+            ],
+            "authors": [
+                {
+                    "name": "SEO Web and Video"
+                }
+            ]
+        },
+        {
+            "id": "https://seowebandvideo.com/blog/how-seo-web-and-video-matches-you-to-the-right-help/",
+            "url": "https://seowebandvideo.com/blog/how-seo-web-and-video-matches-you-to-the-right-help/",
+            "title": "How SEO Web and Video Matches You to the Right Help",
+            "summary": "How SEO Web and Video is built to work: one listening question, matched tools, and a marketplace of options that includes partners.",
+            "content_html": "<h2>It starts with why you came</h2>\n<p>Most marketing sites open with a sales pitch. SEO Web and Video is being built to open with a question.</p>\n<p>Why are you here? Most people come for one of three reasons. They want more traffic to their website. They want more views on their videos. Or they want to make a video that spreads.</p>\n<p>You pick the one that fits, and that answer shapes everything you see next. No forms to fill out first. No calls to book.</p>\n<h2>You get matched, not sold</h2>\n<p>Once the site knows what you want, the plan is to show you the tools that fit. SEO Web and Video is becoming a marketplace of agents for SEO and video. SEO is short for search engine optimization: helping the right people find you in search. An agent here means a piece of software that does one marketing job for you.</p>\n<p>Some agents help your website get found in search. Some help your videos reach more people. Some help AI assistants understand what your business does, so they can point people to you.</p>\n<p>Each agent will have its own simple page. It tells you what the tool does, who it is for and what you get.</p>\n<h2>You see options beyond ours</h2>\n<p>Sometimes the best fit is not one of our own tools. So the design includes room for partners who offer their own marketing services. If a partner fits your goal better, you should see it next to ours. Someone looking for traction deserves a real range of choices, not a single answer.</p>\n<h2>You move at your own pace</h2>\n<p>Nothing here needs a meeting. The site is designed to stay on one screen. You zoom into a tool to learn more and zoom back out to see the whole picture, instead of scrolling down long pages.</p>\n<p>If a tool fits, you sign up for it. If nothing fits yet, you leave and come back when your goal changes.</p>\n<p>Say you run a small studio and your videos get few views. You choose \"more views on my videos.\" You see tools for titles, descriptions, captions and turning long videos into short clips, and maybe a partner who edits video. You zoom into the clip tool, read what it does, and decide. Listen first. Then show the best options, ours and others.</p>\n<p>Want to see where it stands today? Start at <a href=\"https://seowebandvideo.com/\">seowebandvideo.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "use-cases",
+                "how-it-works",
+                "marketplace",
+                "partners"
+            ],
+            "authors": [
+                {
+                    "name": "SEO Web and Video"
+                }
+            ]
+        },
+        {
+            "id": "https://seowebandvideo.com/blog/video-seo-checklist-help-search-and-ai-assistants-understand-your-video/",
+            "url": "https://seowebandvideo.com/blog/video-seo-checklist-help-search-and-ai-assistants-understand-your-video/",
+            "title": "Video SEO Checklist: Help Search Engines and AI Assistants Understand Your Video",
+            "summary": "A practical checklist to run before you publish any video, so search engines, viewers and AI assistants can tell what it is about.",
+            "content_html": "<h2>Why a checklist helps</h2>\n<p>A good video can still go unseen. Often the problem is not the video. It is that nobody, human or machine, can quickly tell what it is about. Video SEO, short for search engine optimization, is how you fix that.</p>\n<p>Search engines read words. AI assistants read words. Busy viewers read words before they press play. This checklist makes sure the words around your video do their job.</p>\n<p>Run through it before you publish. It takes a few minutes.</p>\n<h2>Before you upload: file, title and description</h2>\n<ul>\n<li>Name the file with plain words that describe the video, not a camera number.</li>\n<li>Write down the one question the video answers. Keep it in front of you.</li>\n<li>List the three to five words people would type to find that answer.</li>\n<li>Make sure the first few seconds state the point clearly.</li>\n<li>Put the main search words near the start of the title.</li>\n<li>Keep the title honest. Promise only what the video delivers.</li>\n<li>In the first two lines of the description, say what the viewer will learn.</li>\n<li>Add a short summary of the main points lower down.</li>\n<li>Include a link to your website or the next helpful step.</li>\n</ul>\n<h2>Inside and around the video</h2>\n<ul>\n<li>Add chapters with clear names if the video is longer than a few minutes.</li>\n<li>Upload accurate captions. Auto captions are a start, so read them and fix errors.</li>\n<li>Add a full transcript where the platform allows it, or post it on your site.</li>\n<li>Pick a thumbnail that shows the subject clearly, readable on a small phone screen.</li>\n<li>Use tags that match the actual topic, not popular words that do not fit.</li>\n</ul>\n<h2>Help AI assistants find your business</h2>\n<p>AI assistants are a growing way people look for help. They work best with clear, consistent information.</p>\n<ul>\n<li>Use the same business name everywhere. Your site, your channel, your profiles.</li>\n<li>Describe what you do in one plain sentence and reuse it.</li>\n<li>Embed the video on a page of your own website with a written summary beside it.</li>\n<li>Add structured data for the video on that page if your site supports it. That is a small block of code that labels the video for search engines.</li>\n<li>Answer real questions in plain language. Clear answers are easier to quote.</li>\n</ul>\n<h2>After you publish</h2>\n<ul>\n<li>Share short clips from the video on other platforms, each with its own title and description.</li>\n<li>Check which titles and thumbnails get clicks, and adjust the next one.</li>\n<li>Answer comments. Real questions in comments are ideas for your next video.</li>\n</ul>\n<p>We are building tools to handle these steps for you. See where they stand at <a href=\"https://seowebandvideo.com/\">seowebandvideo.com</a>.</p>",
+            "date_published": "2026-12-19T12:00:00+00:00",
+            "tags": [
+                "resources",
+                "checklist",
+                "video-seo",
+                "ai-search"
+            ],
+            "authors": [
+                {
+                    "name": "SEO Web and Video"
+                }
+            ]
+        }
+    ]
+}
