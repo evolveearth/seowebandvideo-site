@@ -12,6 +12,7 @@
 - [The Prompt Ladder](https://seowebandvideo.com/tools/prompt-ladder/): Prompt 0 picks the right model. Prompt 1 plans and splits the work. Prompt 2 carries it on. Prompt 3 hands off what is left. Prompt 4 wraps it up and files it away.
 - [Managing AI Agent Teams](https://seowebandvideo.com/tools/ai-agent-teams-course/): A six-module course for founders who use several AI agents at once. Learn how to stop guessed numbers, unapproved sends and endless loops, and how to make agents report like a real team.
 - [AI Visibility Check](https://seowebandvideo.com/tools/ai-visibility-check/): When people ask AI assistants for a business like yours, are you named? We check the questions your customers ask, show who gets named instead, and list the fixes.
+- [Viral SEO Media Package Creator](https://seowebandvideo.com/tools/viral-media-package/): Drop in a video, image, audio file or article. Get back a ready-to-post package for each platform, written to spread and to be cited by AI search.
 - [Business Generator](https://seowebandvideo.com/tools/business-generator/): One prompt in. A full plan out: name, website, agent team, and the steps to form the company and open its accounts. In private testing now.
 
 ## Free for AI agents

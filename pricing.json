@@ -143,6 +143,24 @@
       }
     },
     {
+      "id": "viral-media-package",
+      "name": "Viral SEO Media Package Creator",
+      "summary": "Drop in a video, image, audio file or article. Get back a ready-to-post package for each platform, written to spread and to be cited by AI search.",
+      "page": "https://seowebandvideo.com/tools/viral-media-package/",
+      "status": "early_access",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "viral-media-package",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
       "id": "business-generator",
       "name": "Business Generator",
       "summary": "One prompt in. A full plan out: name, website, agent team, and the steps to form the company and open its accounts. In private testing now.",

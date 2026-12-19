@@ -29,7 +29,7 @@
           message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')') })
       .then(function(j){
         if(j && j.ok){
-          msg.textContent = kind === 'request' ? 'Thank you. Your request is in, and a person reads every one.' : (kind === 'private' ? 'You are on the waitlist.' : 'You are in. Watch your inbox.');
+          msg.textContent = kind === 'request' ? 'Thank you. Your report is on its way, and a person reads every request.' : (kind === 'private' ? 'You are on the waitlist.' : (kind === 'pro' ? 'You are on the pro list. We email you when your back end opens.' : 'You are in. Watch your inbox.'));
           track('Lead', {content_name: intent});
           listen(f, em.value.trim(), intent);
           var after = f.closest('.g-offer') && f.closest('.g-offer').querySelector('.g-after'); if(after) after.hidden = false;
@@ -55,6 +55,29 @@
   }
   /* remember what each visitor opens, so the newsletter track follows real interest */
   try{ var seen = JSON.parse(localStorage.getItem('swv_seen') || '[]'); var here = location.pathname.split('/').filter(Boolean).slice(-2).join('/'); if(here && seen.indexOf(here) < 0){ seen.push(here); localStorage.setItem('swv_seen', JSON.stringify(seen.slice(-30))); } }catch(e){}
+
+  /* free AI visibility check */
+  document.addEventListener('submit', function(e){
+    var f = e.target; if(!f.matches('form[data-check]')) return; e.preventDefault();
+    var box = f.closest('[data-checker]'), inp = f.querySelector('input'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button');
+    var v = inp.value.trim(); if(!/\./.test(v)){ msg.textContent = 'Please enter your website address, like yourbusiness.com.'; inp.focus(); return; }
+    btn.disabled = true; msg.textContent = 'Reading your site the way AI does…';
+    fetch('/api/ai-check', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({url: v})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        btn.disabled = false;
+        if(!j.ok){ msg.textContent = j.error || 'That did not work. Please try again.'; return; }
+        msg.textContent = '';
+        var res = box.querySelector('.g-result'); res.hidden = false;
+        res.querySelector('[data-score]').textContent = j.score;
+        res.querySelector('[data-verdict]').textContent = j.verdict;
+        res.querySelector('[data-fixes]').innerHTML = j.sample.map(function(x){ return '<li>' + x.fix.replace(/</g,'&lt;') + '</li>'; }).join('') || '<li>No basic problems found on this page.</li>';
+        res.querySelector('[data-more]').textContent = j.more ? j.more + ' more fixes found. The full report lists them all, plus the questions your customers ask AI and who gets named today.' : 'The full report also checks the questions your customers ask AI and who gets named today.';
+        var hid = res.querySelector('input[name=site]'); if(hid) hid.value = j.url;
+        f.hidden = true; track('ViewContent', {content_name: 'ai-check', value: j.score});
+      })
+      .catch(function(){ btn.disabled = false; msg.textContent = 'The live check runs on seowebandvideo.com and opens there shortly. Leave your email below the button on the tools page and we send your result.'; });
+  });
 
   /* cart */
   var cart = []; try{ cart = JSON.parse(localStorage.getItem('swv_cart') || '[]'); }catch(e){}

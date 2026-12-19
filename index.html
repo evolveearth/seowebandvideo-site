@@ -33,6 +33,7 @@ a{color:inherit}
 .ee-menu-nav{display:flex;align-items:center;gap:2px}
 .ee-menu-nav a{padding:7px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap}
 .ee-menu-nav a:hover,.ee-menu-nav a[aria-current=true]{color:var(--ink);background:var(--soft)}
+.ee-menu-nav a.g-pro-link{font-size:12.5px;border:1px solid var(--line);margin-left:6px}
 .g-icon-btn{appearance:none;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;color:var(--ink-soft)}
 .g-icon-btn[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 .g-icon-btn svg{width:16px;height:16px}
@@ -201,7 +202,7 @@ a{color:inherit}
           <a href="#market" data-go="market">Marketplace</a>
           <a href="tools/">Tools</a>
           <a href="guides/">Free guides</a>
-          <a href="#list" data-go="list">List your service</a>
+          <a href="pros/" class="g-pro-link">For pros</a>
         </nav>
       </div>
       <button type="button" class="g-icon-btn" id="sound" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6h2.5l3.5-3v10l-3.5-3H2.5z"/><path class="wave" d="M11 5.5c1 1.4 1 3.6 0 5M12.8 3.8c2 2.4 2 6 0 8.4" opacity=".35"/></svg></button>
@@ -312,11 +313,21 @@ function mapFor(depth, id){
 /* ---------- screens ---------- */
 function crumb(parts){ return `<p class="g-crumb">${parts.map(([label,go],i)=> go!==undefined && i<parts.length-1 ? `<button type="button" data-go="${go}">${esc(label)}</button><span aria-hidden="true">›</span>` : `<span>${esc(label)}</span>`).join('')}</p>`; }
 
+/* Home headline A/B/C test (2026-12-19). Spine: people now ask AI for answers; be the answer it recommends.
+   Each visitor keeps one version; the version rides along on every sign-up (intent ...|hero=X) so real sign-ups decide. */
+const HEROES = {
+  A:{k:'People now ask AI, not just search', h:'Be the answer AI recommends.', l:'When someone asks ChatGPT, Google or YouTube for what you do, most sites and videos never come up. Our agents make yours the one that gets named, and keep it there. It is still early, which makes now the best time to get there first.'},
+  B:{k:'Search changed this year', h:'Your next customer asks AI first. Will it say your name?', l:'We make your videos and pages easy for AI assistants and search to find, trust and recommend. Start with a free check of where you stand today.'},
+  C:{k:'Video, web and AI search in one place', h:'Make every video and page you made keep bringing people to you.', l:'Our agents fix your pages, chapter and clip your videos, and get you named by AI assistants, so the work you already did keeps working.'}
+};
+let HERO = 'A'; try{ HERO = localStorage.getItem('swv_ab_hero'); if(!HEROES[HERO]){ HERO = ['A','B','C'][Math.floor(Math.random()*3)]; localStorage.setItem('swv_ab_hero', HERO); } }catch(_){ HERO = 'A'; }
 function homeHTML(){
+  const H = HEROES[HERO];
   return `<div class="g-wrap g-home"><section class="g-left">
-    <p class="g-kicker">Tell us what brought you here</p>
-    <h1 class="g-h1">What do you want the world to find?</h1>
-    <p class="g-lead">Pick the one that fits. We show you the AI agents that do that work. Nothing goes out without your yes.</p>
+    <p class="g-kicker">${esc(H.k)}</p>
+    <h1 class="g-h1">${esc(H.h)}</h1>
+    <p class="g-lead">${esc(H.l)}</p>
+    <div class="g-btns" style="margin:0 0 12px"><a class="g-btn" href="tools/ai-visibility-check/?hero=${HERO}">Free: can AI find you?</a><a class="g-btn quiet" href="guides/">Free guides</a></div>
     <div class="g-opts" role="group" aria-label="What brought you here">${CATS.map(c=>`<button type="button" class="g-opt${c.wide?' wide':''}" data-go="c-${c.id}" data-n="${c.id}"><span class="g-opt-t"><b>${esc(c.title)}</b><span class="g-opt-s">${esc(c.sub)}</span></span><i aria-hidden="true">→</i></button>`).join('')}</div>
     <p class="g-hint">Rest your cursor on a choice to zoom in, or click it.</p>
   </section><div class="g-side" aria-hidden="true"></div></div>`;
@@ -490,7 +501,7 @@ stage.addEventListener('submit', async e => {
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ msg.textContent='Please enter a valid email address.'; em.focus(); return; }
   if(PREVIEW){ msg.textContent='Preview only: nothing was saved.'; return; }
   if(!SIGNUP_ENDPOINT){ msg.textContent='Sign-ups open soon. Nothing was saved yet, so please check back.'; return; }
-  try{ const r = await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({site:'seowebandvideo',email:em.value,intent:'waitlist:'+form.dataset.agent,message:'Joined the waitlist for '+form.dataset.agent,page:location.href,session_id:'swv-'+Date.now()})}); const j = await r.json().catch(()=>({ok:r.ok})); if(!j.ok) throw 0; msg.textContent='You are on the list. One email when it opens.'; form.querySelector('button[type=submit]').disabled = true; }
+  try{ const r = await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({site:'seowebandvideo',email:em.value,intent:'waitlist:'+form.dataset.agent+'|hero='+HERO,message:'Joined the waitlist for '+form.dataset.agent,page:location.href,session_id:'swv-'+Date.now()})}); const j = await r.json().catch(()=>({ok:r.ok})); if(!j.ok) throw 0; msg.textContent='You are on the list. One email when it opens.'; form.querySelector('button[type=submit]').disabled = true; }
   catch(_){ msg.textContent='That did not go through. Please try again in a moment.'; }
 });
 

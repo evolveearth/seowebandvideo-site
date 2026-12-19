@@ -126,3 +126,8 @@ a{color:var(--link)}
 .g-chips{display:flex;flex-wrap:wrap;gap:6px}
 .g-chip{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-size:13.5px;color:var(--ink)}
 .g-chip:hover{border-color:var(--link)}
+.g-score{display:flex;align-items:baseline;gap:4px;font-family:var(--font-display)}
+.g-score b{font-size:clamp(44px,3vw + 2vh,64px);font-weight:var(--display-weight);color:var(--ink);line-height:1}
+.g-score span{font-size:18px;color:var(--ink-soft)}
+.g-fixes{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.45;color:var(--ink)}
+.g-locked{margin:0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:13.5px;color:var(--ink-soft)}

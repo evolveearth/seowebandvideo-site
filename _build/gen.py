@@ -99,7 +99,53 @@ def offer_block(p):
                '<p class="g-msg" role="status" aria-live="polite"></p></form>' % (p["slug"], p["slug"], E(p["cta"])))
     return act
 
+def check_page(p):
+    body = f"""<div class="g-wrap g-squeeze">
+  <section class="g-pitch">
+    <p class="g-crumbs"><a href="/tools/">Tools</a> / {E(p['short'])}</p>
+    <p class="g-kicker">Free check · 20 seconds</p>
+    <h1 class="g-h1">Can AI find you?</h1>
+    <p class="g-lead">Paste your website. We read it the way AI assistants and search crawlers do, score how ready it is to be recommended, and show you the first fixes.</p>
+    <ul class="g-ticks"><li>Whether AI crawlers are allowed to read you</li><li>Whether your facts, text and answers are easy to quote</li><li>The three fixes that matter most, right now</li></ul>
+  </section>
+  <aside class="g-offer" aria-label="Free check" data-checker>
+    <form class="g-form" data-check novalidate><label for="ck-url">Your website</label><div class="g-inline"><input id="ck-url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" required><button class="g-btn" type="submit">Check it</button></div><p class="g-msg" role="status" aria-live="polite"></p></form>
+    <div class="g-result" hidden>
+      <div class="g-score"><b data-score>0</b><span>/100</span></div>
+      <p class="g-offer-n" data-verdict></p>
+      <ol class="g-fixes" data-fixes></ol>
+      <p class="g-locked" data-more></p>
+      <form class="g-form" data-lead="ai-visibility-check" data-kind="request" novalidate><label for="em-ck">Send me the full report</label><div class="g-inline"><input id="em-ck" type="email" name="email" autocomplete="email" placeholder="you@example.com" required><input type="hidden" name="site"><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Send it</button></div><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">We email you the report and our short monthly notes. Leave any time.</p></form>
+    </div>
+  </aside>
+</div>
+"""
+    ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Can AI find you? Free AI visibility check", "applicationCategory": "BusinessApplication",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "url": SITE + "/tools/ai-visibility-check/"}
+    page("tools/%s" % p["slug"], "Can AI find you? Free AI visibility check · SEO Web and Video", "Free check: paste your website and see whether ChatGPT, Gemini and AI search can find, read and recommend you, with the first three fixes.", body, ld, "tools")
+
+def pros_page():
+    body = """<div class="g-wrap g-squeeze">
+  <section class="g-pitch">
+    <p class="g-kicker">For SEO, web and video pros</p>
+    <h1 class="g-h1">Bring your services to people who are ready to buy.</h1>
+    <p class="g-lead">List your services, products and partner offers next to our tools. Visitors arrive already knowing what they need, and checkout runs on our site, so you never chase a payment.</p>
+    <ul class="g-ticks"><li>Your own back end to add services, products and affiliate offers</li><li>Every listing is reviewed before it goes live, so the marketplace stays trusted</li><li>Buyers pay through our secure on-site checkout; you deliver and get paid out</li></ul>
+    <p class="g-inside">Pro accounts open in the order people join. Ready now? <a href="/#list">Start your first listing</a>.</p>
+  </section>
+  <aside class="g-offer" aria-label="Join as a pro">
+    <p class="g-offer-k">Pro accounts</p>
+    <p class="g-offer-t">Join the pro list</p>
+    <p class="g-offer-n">Free to join. Tell us your work and we open your back end as seats open.</p>
+    <form class="g-form" data-lead="pro-signup" data-kind="pro" novalidate><label for="site-pro">Your website or portfolio</label><input id="site-pro" type="url" name="site" placeholder="https://yourstudio.com"><label for="em-pro">Your email</label><div class="g-inline"><input id="em-pro" type="email" name="email" autocomplete="email" placeholder="you@yourstudio.com" required><input class="g-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="g-btn" type="submit">Join as a pro</button></div><p class="g-msg" role="status" aria-live="polite"></p></form>
+  </aside>
+</div>
+"""
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": "For SEO, web and video pros", "url": SITE + "/pros/"}
+    page("pros", "For SEO, web and video pros · SEO Web and Video", "List your SEO, web and video services, products and partner offers on SEO Web and Video. Every listing is reviewed; buyers pay through our on-site checkout.", body, ld, "")
+
 def product_page(p):
+    if p["slug"] == "ai-visibility-check": return check_page(p)
     gets = "".join("<li>%s</li>" % E(g) for g in p["gets"])
     body = f"""<div class="g-wrap g-squeeze">
   <section class="g-pitch">
@@ -216,7 +262,7 @@ def machine_files():
     lines += ["", "## Contact", "- info@seowebandvideo.com", ""]
     with open(os.path.join(OUT, "llms.txt"), "w") as f:
         f.write("\n".join(lines))
-    urls = ["", "tools/", "guides/", "open-source/seo-video-mcp/", "newsletter", "privacy/"] + ["tools/%s/" % p["slug"] for p in PRODUCTS] + ["guides/%s/" % g["slug"] for g in GUIDES]
+    urls = ["", "pros/", "tools/", "guides/", "open-source/seo-video-mcp/", "newsletter", "privacy/"] + ["tools/%s/" % p["slug"] for p in PRODUCTS] + ["guides/%s/" % g["slug"] for g in GUIDES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += ["  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, TODAY) for u in urls]
     sm.append("</urlset>")
@@ -249,6 +295,7 @@ def open_source_page():
     page("open-source/seo-video-mcp", "Free SEO and video MCP server · SEO Web and Video", "A free, open source MCP server that checks pages for SEO problems, writes YouTube chapters and suggests titles.", body, ld, "tools")
 
 open_source_page()
+pros_page()
 for p in PRODUCTS: product_page(p)
 tools_hub()
 for i, g in enumerate(GUIDES): guide_page(g, i)
