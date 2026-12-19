@@ -450,7 +450,7 @@ function show(h, opts){
   stage.appendChild(el); view = el; route = r.key; curDepth = r.depth; stage.dataset.depth = String(r.depth); stage.dataset.route = r.key;
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('in-from-far','in-from-near')));
   mapFor(r.map[0], r.map[1]); focusMap(r.map[1] || null);
-  document.querySelectorAll('.ee-menu-nav a').forEach(a => a.setAttribute('aria-current', String((a.dataset.go||'') === r.key || (r.key==='' && a.dataset.go===''))));
+  document.querySelectorAll('.ee-menu-nav a').forEach(a => { if (a.dataset.go === undefined) { a.removeAttribute('aria-current'); return; } a.setAttribute('aria-current', String(a.dataset.go === r.key)); });
   if(r.key==='market') fillMarket();
   tone(deeper?528:432, .35, .03);
   if(opts && opts.focus){ const f = el.querySelector('#'+opts.focus); if(f) setTimeout(()=>f.focus(), 450); }
