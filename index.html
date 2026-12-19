@@ -199,7 +199,8 @@ a{color:inherit}
         <nav class="ee-menu-nav" id="menu-nav" aria-label="Main">
           <a href="#" data-go="">Find my agent</a>
           <a href="#market" data-go="market">Marketplace</a>
-          <a href="#c-learn" data-go="c-learn">Learn</a>
+          <a href="tools/">Tools</a>
+          <a href="guides/">Free guides</a>
           <a href="#list" data-go="list">List your service</a>
         </nav>
       </div>
@@ -224,7 +225,7 @@ a{color:inherit}
 /* PREVIEW = true: forms never send. Set false only once each endpoint is connected and approved. */
 const PREVIEW = false;
 const MEMBERS = false; /* private Business Generator screen: only in Joseph's private preview */
-const SIGNUP_ENDPOINT = '';
+const SIGNUP_ENDPOINT = 'https://chat.evolveearth.com/api/lead'; /* shared Evolve Earth lead store (same as the site chat) */
 
 /* What visitors came for. Each one zooms into its own screen. */
 const CATS = [
@@ -479,14 +480,17 @@ stage.addEventListener('submit', async e => {
     if(signup.step===0){ const n = form.querySelector('#lname'), m = form.querySelector('#lemail'); if(!n.value.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m.value)){ msg.textContent='Please add your name and a valid email.'; return; } signup.name=n.value; signup.email=m.value; signup.site=form.querySelector('#lsite').value; }
     if(signup.step===1 && !signup.kinds.length){ msg.textContent='Pick at least one.'; return; }
     if(signup.step<2){ signup.step++; show('list',{instant:true}); return; }
-    msg.textContent = PREVIEW ? 'Preview only: nothing was sent.' : (SIGNUP_ENDPOINT ? 'Thank you. We review every listing and will email you.' : 'Partner sign-ups open soon. Nothing was sent yet, so please email info@seowebandvideo.com.'); return;
+    if(PREVIEW){ msg.textContent='Preview only: nothing was sent.'; return; }
+    try{ const r = await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({site:'seowebandvideo',name:signup.name,email:signup.email,intent:'partner-listing',message:'Partner listing request: '+(signup.kinds||[]).join(', ')+(signup.site?' · site '+signup.site:''),page:location.href,session_id:'swv-'+Date.now()})}); const j = await r.json().catch(()=>({ok:r.ok})); if(!j.ok) throw 0; msg.textContent='Thank you. We review every listing and will email you.'; form.querySelector('button[type=submit]').disabled = true; }
+    catch(_){ msg.textContent='That did not go through. Please try again in a moment.'; }
+    return;
   }
   if(kind==='generator'){ msg.textContent = 'Test mode: the generator is not connected to this preview yet.'; return; }
   const em = form.querySelector('input[type=email]');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){ msg.textContent='Please enter a valid email address.'; em.focus(); return; }
   if(PREVIEW){ msg.textContent='Preview only: nothing was saved.'; return; }
   if(!SIGNUP_ENDPOINT){ msg.textContent='Sign-ups open soon. Nothing was saved yet, so please check back.'; return; }
-  try{ const r = await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em.value,agent:form.dataset.agent,source:'seowebandvideo.com'})}); if(!r.ok) throw 0; msg.textContent='You are on the list. One email when it opens.'; form.querySelector('button[type=submit]').disabled = true; }
+  try{ const r = await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({site:'seowebandvideo',email:em.value,intent:'waitlist:'+form.dataset.agent,message:'Joined the waitlist for '+form.dataset.agent,page:location.href,session_id:'swv-'+Date.now()})}); const j = await r.json().catch(()=>({ok:r.ok})); if(!j.ok) throw 0; msg.textContent='You are on the list. One email when it opens.'; form.querySelector('button[type=submit]').disabled = true; }
   catch(_){ msg.textContent='That did not go through. Please try again in a moment.'; }
 });
 

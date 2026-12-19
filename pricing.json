@@ -1,0 +1,177 @@
+{
+  "seller": {
+    "name": "SEO Web and Video",
+    "url": "https://seowebandvideo.com",
+    "contact": "info@seowebandvideo.com",
+    "parent": "Evolve Earth"
+  },
+  "updated": "2026-12-19",
+  "currency": "USD",
+  "products": [
+    {
+      "id": "one-click-shortcuts",
+      "name": "One-Click Shortcuts",
+      "summary": "A tiny Windows app that turns short typed codes into full AI prompts, replies, folder jumps and key combos. One file. Nothing to install.",
+      "page": "https://seowebandvideo.com/tools/one-click-shortcuts/",
+      "status": "free_with_signup",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "one-click-shortcuts",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "ai-drag-bridge",
+      "name": "Universal AI Drag Bridge",
+      "summary": "AI agents miss drags on scaled Windows screens. The Drag Bridge gives Claude, Cursor and other agents a steady hand in any Windows program.",
+      "page": "https://seowebandvideo.com/tools/ai-drag-bridge/",
+      "status": "buy_now",
+      "price": {
+        "amount": 19,
+        "currency": "USD",
+        "billing": "one_time"
+      },
+      "checkout": {
+        "type": "on_site_cart",
+        "page": "https://seowebandvideo.com/tools/ai-drag-bridge/",
+        "agent_order": {
+          "method": "POST",
+          "url": "https://chat.evolveearth.com/api/lead",
+          "body": {
+            "site": "seowebandvideo",
+            "email": "<buyer email>",
+            "intent": "order:ai-drag-bridge"
+          }
+        }
+      },
+      "delivery": "instant download after payment"
+    },
+    {
+      "id": "ai-powertoys",
+      "name": "AI PowerToys",
+      "summary": "Twenty small tools that let AI agents work on a real Windows computer: drag, fill forms, file attachments, read the screen, and stop before anything risky.",
+      "page": "https://seowebandvideo.com/tools/ai-powertoys/",
+      "status": "early_access",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "ai-powertoys",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "coworker-harness",
+      "name": "Coworker Harness (EECH)",
+      "summary": "The Coworker Harness lets your AI models share one set of hands: click, type, drag and look at the screen, with every action checked before it runs.",
+      "page": "https://seowebandvideo.com/tools/coworker-harness/",
+      "status": "early_access",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "coworker-harness",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "prompt-ladder",
+      "name": "The Prompt Ladder",
+      "summary": "Prompt 0 picks the right model. Prompt 1 plans and splits the work. Prompt 2 carries it on. Prompt 3 hands off what is left. Prompt 4 wraps it up and files it away.",
+      "page": "https://seowebandvideo.com/tools/prompt-ladder/",
+      "status": "early_access",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "prompt-ladder",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "ai-agent-teams-course",
+      "name": "Managing AI Agent Teams",
+      "summary": "A six-module course for founders who use several AI agents at once. Learn how to stop guessed numbers, unapproved sends and endless loops, and how to make agents report like a real team.",
+      "page": "https://seowebandvideo.com/tools/ai-agent-teams-course/",
+      "status": "early_access",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "ai-agent-teams-course",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "ai-visibility-check",
+      "name": "AI Visibility Check",
+      "summary": "When people ask AI assistants for a business like yours, are you named? We check the questions your customers ask, show who gets named instead, and list the fixes.",
+      "page": "https://seowebandvideo.com/tools/ai-visibility-check/",
+      "status": "request_quote",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "ai-visibility-check",
+          "message": "<optional note>"
+        }
+      }
+    },
+    {
+      "id": "business-generator",
+      "name": "Business Generator",
+      "summary": "One prompt in. A full plan out: name, website, agent team, and the steps to form the company and open its accounts. In private testing now.",
+      "page": "https://seowebandvideo.com/tools/business-generator/",
+      "status": "private_waitlist",
+      "signup": {
+        "method": "POST",
+        "url": "https://chat.evolveearth.com/api/lead",
+        "content_type": "application/json",
+        "body": {
+          "site": "seowebandvideo",
+          "email": "<buyer email>",
+          "intent": "business-generator",
+          "message": "<optional note>"
+        }
+      }
+    }
+  ],
+  "free_for_agents": {
+    "name": "SEO and video helper (MCP server)",
+    "url": "https://seowebandvideo.com/open-source/seo-video-mcp/",
+    "license": "MIT"
+  },
+  "guides": [
+    "https://seowebandvideo.com/guides/get-recommended-by-ai-assistants/",
+    "https://seowebandvideo.com/guides/do-you-need-llms-txt/",
+    "https://seowebandvideo.com/guides/youtube-chapters/",
+    "https://seowebandvideo.com/guides/long-video-to-shorts/",
+    "https://seowebandvideo.com/guides/video-seo-checklist/",
+    "https://seowebandvideo.com/guides/make-your-tools-buyable-by-ai-agents/"
+  ]
+}

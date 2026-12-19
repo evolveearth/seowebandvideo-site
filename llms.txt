@@ -1,0 +1,29 @@
+# SEO Web and Video
+
+> AI agents and tools for website search traffic, video views, short clips and being found by AI assistants. Part of Evolve Earth.
+
+## Products and prices
+- [Machine-readable products and prices](https://seowebandvideo.com/pricing.json)
+- [All tools](https://seowebandvideo.com/tools/)
+- [One-Click Shortcuts](https://seowebandvideo.com/tools/one-click-shortcuts/): A tiny Windows app that turns short typed codes into full AI prompts, replies, folder jumps and key combos. One file. Nothing to install.
+- [Universal AI Drag Bridge](https://seowebandvideo.com/tools/ai-drag-bridge/): AI agents miss drags on scaled Windows screens. The Drag Bridge gives Claude, Cursor and other agents a steady hand in any Windows program.
+- [AI PowerToys](https://seowebandvideo.com/tools/ai-powertoys/): Twenty small tools that let AI agents work on a real Windows computer: drag, fill forms, file attachments, read the screen, and stop before anything risky.
+- [Coworker Harness (EECH)](https://seowebandvideo.com/tools/coworker-harness/): The Coworker Harness lets your AI models share one set of hands: click, type, drag and look at the screen, with every action checked before it runs.
+- [The Prompt Ladder](https://seowebandvideo.com/tools/prompt-ladder/): Prompt 0 picks the right model. Prompt 1 plans and splits the work. Prompt 2 carries it on. Prompt 3 hands off what is left. Prompt 4 wraps it up and files it away.
+- [Managing AI Agent Teams](https://seowebandvideo.com/tools/ai-agent-teams-course/): A six-module course for founders who use several AI agents at once. Learn how to stop guessed numbers, unapproved sends and endless loops, and how to make agents report like a real team.
+- [AI Visibility Check](https://seowebandvideo.com/tools/ai-visibility-check/): When people ask AI assistants for a business like yours, are you named? We check the questions your customers ask, show who gets named instead, and list the fixes.
+- [Business Generator](https://seowebandvideo.com/tools/business-generator/): One prompt in. A full plan out: name, website, agent team, and the steps to form the company and open its accounts. In private testing now.
+
+## Free for AI agents
+- [SEO and video helper, open source MCP server](https://seowebandvideo.com/open-source/seo-video-mcp/)
+
+## Free guides
+- [How to get your business named by ChatGPT and other AI assistants](https://seowebandvideo.com/guides/get-recommended-by-ai-assistants/)
+- [Do you need an llms.txt file? What the data says](https://seowebandvideo.com/guides/do-you-need-llms-txt/)
+- [YouTube chapters: how to add them in five minutes](https://seowebandvideo.com/guides/youtube-chapters/)
+- [How to turn one long video into ten shorts](https://seowebandvideo.com/guides/long-video-to-shorts/)
+- [Video SEO checklist for YouTube and your website](https://seowebandvideo.com/guides/video-seo-checklist/)
+- [How to make your product easy for AI agents to find and buy](https://seowebandvideo.com/guides/make-your-tools-buyable-by-ai-agents/)
+
+## Contact
+- info@seowebandvideo.com

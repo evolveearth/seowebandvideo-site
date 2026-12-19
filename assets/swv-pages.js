@@ -1,0 +1,90 @@
+/* SEO Web and Video · shared behaviour for /tools, /guides, /open-source (2026-12-19).
+   Sign-ups save to the shared Evolve Earth lead store (same one the site chat uses).
+   Cart: items stay on this site. Checkout runs on this page once the shared checkout service is live
+   (window.SWV_CHECKOUT_URL); until then an order request is saved so nobody is lost. No payment links. */
+(function(){
+  var LEAD = 'https://chat.evolveearth.com/api/lead';
+  var SITE = 'seowebandvideo';
+  var CHECKOUT = window.SWV_CHECKOUT_URL || '';
+  var sid; try{ sid = localStorage.getItem('swv_sid'); if(!sid){ sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); localStorage.setItem('swv_sid', sid); } }catch(e){ sid = String(Date.now()); }
+  var ref = ''; try{ var q = new URLSearchParams(location.search); ref = q.get('ref') || q.get('utm_source') || ''; if(ref) localStorage.setItem('swv_ref', ref); else ref = localStorage.getItem('swv_ref') || ''; }catch(e){}
+  function track(ev, d){ try{ var f = window.swvTrackLead; if(f) f(ev, d); }catch(e){} }
+  function lead(body){
+    body.site = SITE; body.session_id = sid; body.page = location.href.slice(0, 300);
+    if(ref) body.message = (body.message ? body.message + ' · ' : '') + 'ref=' + ref;
+    return fetch(LEAD, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
+      .then(function(r){ return r.json().catch(function(){ return {ok: r.ok}; }); });
+  }
+  var okEmail = function(v){ return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v); };
+
+  document.addEventListener('submit', function(e){
+    var f = e.target; if(!f.matches('form[data-lead]')) return; e.preventDefault();
+    var em = f.querySelector('input[type=email]'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button[type=submit]');
+    if(!okEmail(em.value.trim())){ msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+    var site = f.querySelector('input[name=site]');
+    var intent = f.dataset.lead, kind = f.dataset.kind;
+    btn.disabled = true; msg.textContent = 'Saving…';
+    lead({email: em.value.trim(), intent: intent, website: (f.querySelector('.g-hp')||{}).value || '',
+          message: (kind === 'request' ? 'Asked for: ' + intent + (site && site.value ? ' · site ' + site.value : '') : 'Joined: ' + intent + ' (' + kind + ')')})
+      .then(function(j){
+        if(j && j.ok){
+          msg.textContent = kind === 'request' ? 'Thank you. Your request is in, and a person reads every one.' : (kind === 'private' ? 'You are on the waitlist.' : 'You are in. Watch your inbox.');
+          track('Lead', {content_name: intent});
+          var after = f.closest('.g-offer') && f.closest('.g-offer').querySelector('.g-after'); if(after) after.hidden = false;
+        } else { btn.disabled = false; msg.textContent = (j && j.error) || 'That did not go through. Please try again.'; }
+      })
+      .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; });
+  });
+
+  /* cart */
+  var cart = []; try{ cart = JSON.parse(localStorage.getItem('swv_cart') || '[]'); }catch(e){}
+  function saveCart(){ try{ localStorage.setItem('swv_cart', JSON.stringify(cart)); }catch(e){} paintBtn(); }
+  var box;
+  function paintBtn(){ var b = document.getElementById('cart-btn'); if(!b && cart.length){ var r = document.querySelector('.g-right'); if(r){ b = document.createElement('button'); b.type = 'button'; b.id = 'cart-btn'; b.className = 'g-cart-btn'; b.addEventListener('click', openCart); r.appendChild(b); } } if(b) b.textContent = 'Cart (' + cart.length + ')'; }
+  function openCart(){
+    if(!box){ box = document.createElement('div'); box.className = 'g-cart'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Your cart'); document.body.appendChild(box);
+      box.addEventListener('click', function(e){ if(e.target === box || e.target.matches('.g-cart-x')) box.classList.remove('open'); if(e.target.matches('[data-rm]')){ cart.splice(+e.target.dataset.rm, 1); saveCart(); openCart(); } }); }
+    var total = cart.reduce(function(s,i){ return s + i.price; }, 0);
+    box.innerHTML = '<form class="g-cart-box g-form" data-checkout><button type="button" class="g-cart-x" aria-label="Close">×</button><p class="g-offer-t">Your cart</p>' +
+      (cart.length ? cart.map(function(i,k){ return '<div class="g-cart-row"><span>' + i.name.replace(/</g,'&lt;') + '</span><span>$' + i.price + ' <button type="button" class="g-btn quiet" data-rm="' + k + '" style="min-height:28px;padding:0 10px">Remove</button></span></div>'; }).join('') +
+        '<div class="g-cart-row"><b>Total</b><b>$' + total + '</b></div><label for="cart-em">Email for your receipt and download</label><input id="cart-em" type="email" autocomplete="email" required placeholder="you@example.com"><button class="g-btn g-btn-lg" type="submit">Check out · $' + total + '</button><p class="g-msg" role="status" aria-live="polite"></p><p class="g-fine">You stay on this site. Card payments are processed by Stripe.</p>'
+      : '<p class="g-offer-n">Your cart is empty.</p>') + '</form>';
+    box.classList.add('open');
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-add]'); if(!a) return;
+    if(!cart.some(function(i){ return i.id === a.dataset.add; })) cart.push({id: a.dataset.add, name: a.dataset.name, price: +a.dataset.price});
+    saveCart(); track('AddToCart', {content_name: a.dataset.add}); openCart();
+  });
+  document.addEventListener('submit', function(e){
+    var f = e.target; if(!f.matches('form[data-checkout]')) return; e.preventDefault();
+    var em = f.querySelector('#cart-em'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button[type=submit]');
+    if(!okEmail(em.value.trim())){ msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+    btn.disabled = true; msg.textContent = 'One moment…';
+    if(CHECKOUT){ /* shared on-site checkout service: returns {client_secret} for Stripe embedded checkout, mounted in this box */
+      fetch(CHECKOUT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({site: SITE, email: em.value.trim(), items: cart.map(function(i){ return i.id; }), ref: ref})})
+        .then(function(r){ return r.json(); }).then(function(j){ if(j && j.mount){ window.SWV_MOUNT_CHECKOUT(j, f); } else throw 0; })
+        .catch(function(){ btn.disabled = false; msg.textContent = 'Checkout did not open. Please try again.'; });
+      return;
+    }
+    lead({email: em.value.trim(), intent: 'order:' + cart.map(function(i){ return i.id; }).join('+'), message: 'Order request: ' + cart.map(function(i){ return i.name + ' $' + i.price; }).join(', ')})
+      .then(function(j){ if(j && j.ok){ msg.textContent = 'Your order is saved. Card checkout on this page opens very soon, and we email you the moment it does.'; track('InitiateCheckout', {}); } else { btn.disabled = false; msg.textContent = (j && j.error) || 'That did not go through. Please try again.'; } })
+      .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; });
+  });
+  paintBtn();
+
+  /* guides: one step at a time */
+  document.querySelectorAll('[data-reader]').forEach(function(r){
+    var steps = r.querySelectorAll('.g-step'), dots = r.querySelectorAll('.g-dot'), i = 0;
+    function show(n){ i = Math.max(0, Math.min(steps.length - 1, n)); steps.forEach(function(s,k){ s.hidden = k !== i; }); dots.forEach(function(d,k){ d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      var b = r.querySelector('[data-move="-1"]'), nx = r.querySelector('[data-move="1"]'); b.disabled = i === 0; nx.textContent = i === steps.length - 1 ? 'Done' : 'Next'; }
+    r.addEventListener('click', function(e){ var m = e.target.closest('[data-move]'), d = e.target.closest('[data-to]'); if(m){ if(+m.dataset.move > 0 && i === steps.length - 1){ var g = document.querySelector('.g-g-left .g-form input[type=email]'); if(g){ g.focus(); } return; } show(i + (+m.dataset.move)); } if(d) show(+d.dataset.to); });
+    document.addEventListener('keydown', function(e){ if(e.target.matches('input,textarea')) return; if(e.key === 'ArrowRight') show(i + 1); if(e.key === 'ArrowLeft') show(i - 1); });
+    show(0);
+  });
+
+  /* phone menu */
+  var menu = document.getElementById('menu'), mb = document.getElementById('menu-btn');
+  if(menu && mb){ mb.addEventListener('click', function(e){ e.stopPropagation(); var o = !menu.classList.contains('is-open'); menu.classList.toggle('is-open', o); mb.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('pointerdown', function(e){ if(!menu.contains(e.target)){ menu.classList.remove('is-open'); mb.setAttribute('aria-expanded','false'); } }); }
+})();
