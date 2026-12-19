@@ -6,6 +6,8 @@
   var LEAD = 'https://chat.evolveearth.com/api/lead';
   var SITE = 'seowebandvideo';
   var CHECKOUT = window.SWV_CHECKOUT_URL || '/api/checkout';
+  /* Share and save (global share-rewards module, master in evolveearth/evolveearth shared/share-rewards). Added 2026-12-19 by claude-opus-5-5. */
+  if(!window.EEShare && !document.querySelector('script[src*="ee-share-rewards.js"]')){ var ees = document.createElement('script'); ees.src = '/assets/ee-share-rewards.js'; ees.defer = true; document.head.appendChild(ees); }
   var sid; try{ sid = localStorage.getItem('swv_sid'); if(!sid){ sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); localStorage.setItem('swv_sid', sid); } }catch(e){ sid = String(Date.now()); }
   var ref = ''; try{ var q = new URLSearchParams(location.search); ref = q.get('ref') || q.get('utm_source') || ''; if(ref) localStorage.setItem('swv_ref', ref); else ref = localStorage.getItem('swv_ref') || ''; }catch(e){}
   function track(ev, d){ try{ var f = window.swvTrackLead; if(f) f(ev, d); }catch(e){} }
@@ -108,7 +110,7 @@
       .then(function(j){ if(j && j.ok){ msg.textContent = 'Your order is saved. Card checkout on this page opens very soon, and we email you the moment it does.'; track('InitiateCheckout', {}); } else { btn.disabled = false; msg.textContent = (j && j.error) || 'That did not go through. Please try again.'; } })
       .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; }); }
     /* on-site Stripe checkout; if it is not switched on yet, the order is saved so nobody is lost */
-    fetch(CHECKOUT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: em.value.trim(), items: cart.map(function(i){ return i.id; }), ref: ref})})
+    fetch(CHECKOUT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({email: em.value.trim(), items: cart.map(function(i){ return i.id; }), ref: ref}, window.EEShare ? window.EEShare.checkoutFields() : {}))})
       .then(function(r){ return r.json(); })
       .then(function(j){ if(!(j && j.mount)) throw 0; mountStripe(j, f); })
       .catch(function(){ saveOrder(); });
