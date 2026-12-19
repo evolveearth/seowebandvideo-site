@@ -5,6 +5,8 @@
 #       set once at the evolveearth organization level so every site repo shares them.
 # OUT:  a production deployment on seowebandvideo.pages.dev / seowebandvideo.com, then a live check of the home page.
 # Added 2026-12-19 by claude-opus-5-5 (5-communications thread "Unblock every site").
+# 2026-12-19: functions/ (free AI check, on-site checkout) deploy as Pages Functions from ./functions and are kept out of
+#             the static files; Stripe keys go in as Pages secrets when STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY exist.
 name: Deploy to Cloudflare Pages
 
 on:
@@ -37,7 +39,21 @@ jobs:
         if: steps.gate.outputs.ready == 'yes'
         run: |
           mkdir -p /tmp/site
-          rsync -a --exclude '.git' --exclude '.github' ./ /tmp/site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'functions' ./ /tmp/site/
+      - name: Give the checkout its Stripe keys (only if the GitHub secrets exist)
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SK: ${{ secrets.STRIPE_SECRET_KEY }}
+          PK: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SK" ] && [ -n "$PK" ]; then
+            printf '%s' "$SK" | npx --yes wrangler@3 pages secret put STRIPE_SECRET_KEY --project-name=seowebandvideo
+            printf '%s' "$PK" | npx --yes wrangler@3 pages secret put STRIPE_PUBLISHABLE_KEY --project-name=seowebandvideo
+          else
+            echo "Stripe keys not in GitHub secrets yet: cart saves order requests instead of charging."
+          fi
       - name: Upload to Cloudflare Pages (production)
         if: steps.gate.outputs.ready == 'yes'
         env:

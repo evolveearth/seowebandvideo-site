@@ -5,7 +5,7 @@
 (function(){
   var LEAD = 'https://chat.evolveearth.com/api/lead';
   var SITE = 'seowebandvideo';
-  var CHECKOUT = window.SWV_CHECKOUT_URL || '';
+  var CHECKOUT = window.SWV_CHECKOUT_URL || '/api/checkout';
   var sid; try{ sid = localStorage.getItem('swv_sid'); if(!sid){ sid = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()); localStorage.setItem('swv_sid', sid); } }catch(e){ sid = String(Date.now()); }
   var ref = ''; try{ var q = new URLSearchParams(location.search); ref = q.get('ref') || q.get('utm_source') || ''; if(ref) localStorage.setItem('swv_ref', ref); else ref = localStorage.getItem('swv_ref') || ''; }catch(e){}
   function track(ev, d){ try{ var f = window.swvTrackLead; if(f) f(ev, d); }catch(e){} }
@@ -104,16 +104,28 @@
     var em = f.querySelector('#cart-em'), msg = f.querySelector('.g-msg'), btn = f.querySelector('button[type=submit]');
     if(!okEmail(em.value.trim())){ msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
     btn.disabled = true; msg.textContent = 'One moment…';
-    if(CHECKOUT){ /* shared on-site checkout service: returns {client_secret} for Stripe embedded checkout, mounted in this box */
-      fetch(CHECKOUT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({site: SITE, email: em.value.trim(), items: cart.map(function(i){ return i.id; }), ref: ref})})
-        .then(function(r){ return r.json(); }).then(function(j){ if(j && j.mount){ window.SWV_MOUNT_CHECKOUT(j, f); } else throw 0; })
-        .catch(function(){ btn.disabled = false; msg.textContent = 'Checkout did not open. Please try again.'; });
-      return;
-    }
-    lead({email: em.value.trim(), intent: 'order:' + cart.map(function(i){ return i.id; }).join('+'), message: 'Order request: ' + cart.map(function(i){ return i.name + ' $' + i.price; }).join(', ')})
+    function saveOrder(){ lead({email: em.value.trim(), intent: 'order:' + cart.map(function(i){ return i.id; }).join('+'), message: 'Order request: ' + cart.map(function(i){ return i.name + ' $' + i.price; }).join(', ')})
       .then(function(j){ if(j && j.ok){ msg.textContent = 'Your order is saved. Card checkout on this page opens very soon, and we email you the moment it does.'; track('InitiateCheckout', {}); } else { btn.disabled = false; msg.textContent = (j && j.error) || 'That did not go through. Please try again.'; } })
-      .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; });
+      .catch(function(){ btn.disabled = false; msg.textContent = 'That did not go through. Please try again in a moment.'; }); }
+    /* on-site Stripe checkout; if it is not switched on yet, the order is saved so nobody is lost */
+    fetch(CHECKOUT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email: em.value.trim(), items: cart.map(function(i){ return i.id; }), ref: ref})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(!(j && j.mount)) throw 0; mountStripe(j, f); })
+      .catch(function(){ saveOrder(); });
   });
+  function mountStripe(j, f){
+    function go(){ var host = document.createElement('div'); host.id = 'swv-stripe'; f.innerHTML = ''; f.appendChild(host);
+      Stripe(j.publishable_key).initEmbeddedCheckout({clientSecret: j.client_secret}).then(function(c){ c.mount('#swv-stripe'); track('InitiateCheckout', {}); }); }
+    if(window.Stripe) return go();
+    var sc = document.createElement('script'); sc.src = 'https://js.stripe.com/v3/'; sc.onload = go; document.head.appendChild(sc);
+  }
+  /* thank-you page: confirm payment and show downloads */
+  var ty = document.querySelector('[data-thanks]');
+  if(ty){ var sid2 = new URLSearchParams(location.search).get('session_id') || '';
+    fetch('/api/order?session_id=' + encodeURIComponent(sid2)).then(function(r){ return r.json(); }).then(function(j){
+      if(j.ok){ ty.innerHTML = '<p class="g-offer-t">Thank you. Your download is ready.</p>' + j.items.map(function(i){ return '<a class="g-btn g-btn-lg" href="' + i.download + '" rel="noopener">Download ' + i.name.replace(/</g,'&lt;') + '</a>'; }).join('') + '<p class="g-fine">Your receipt is on its way by email.</p>'; cart = []; saveCart(); track('Purchase', {}); }
+      else ty.innerHTML = '<p class="g-offer-n">We could not confirm this payment yet. If you were charged, reply to your receipt email and we sort it out.</p>';
+    }).catch(function(){ ty.innerHTML = '<p class="g-offer-n">We could not confirm this payment yet. If you were charged, reply to your receipt email and we sort it out.</p>'; }); }
   paintBtn();
 
   /* guides: one step at a time */

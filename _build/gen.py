@@ -294,8 +294,16 @@ def open_source_page():
           "operatingSystem": "Windows, macOS, Linux", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT"}
     page("open-source/seo-video-mcp", "Free SEO and video MCP server · SEO Web and Video", "A free, open source MCP server that checks pages for SEO problems, writes YouTube chapters and suggests titles.", body, ld, "tools")
 
+def thanks_page():
+    body = """<div class="g-wrap g-squeeze"><section class="g-pitch"><p class="g-kicker">Order</p><h1 class="g-h1">Thank you.</h1><p class="g-lead">We are confirming your payment with Stripe. Your download appears here in a moment.</p></section>
+  <aside class="g-offer" aria-label="Your order" data-thanks><p class="g-offer-n">Checking your payment…</p></aside></div>
+"""
+    page("tools/thanks", "Thank you · SEO Web and Video", "Your order.", body, {"@context": "https://schema.org", "@type": "WebPage", "name": "Order confirmation"}, "tools")
+    pth = os.path.join(OUT, "tools/thanks/index.html"); t = open(pth).read().replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1); open(pth, "w").write(t)
+
 open_source_page()
 pros_page()
+thanks_page()
 for p in PRODUCTS: product_page(p)
 tools_hub()
 for i, g in enumerate(GUIDES): guide_page(g, i)
