@@ -34,4 +34,12 @@ html,body.gb{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var
 .gb-depth{display:flex;gap:5px}
 .gb-depth i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .gb-depth i.on{background:var(--link)}
+.gb-cta{margin:1.2em auto 0;max-width:34em;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.gb-cta-title{font-family:var(--font-display);font-size:clamp(1.05rem,3vw,1.4rem);margin:0 0 .3em}
+.gb-cta-text{color:var(--ink-soft);font-size:.95rem;margin:0 0 .8em}
+.gb-cta-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0}
+.gb-cta-btn{display:inline-block;padding:10px 16px;border:1px solid var(--link);border-radius:999px;text-decoration:none;font-weight:600}
+.gb-cta-line{margin-top:1em}
+.gb-cta-line .gb-cta-btn{padding:7px 12px;font-size:.85rem}
+.gb-cta-main{background:var(--link);color:var(--bg)!important}
 @media (prefers-reduced-motion:reduce){.gb-layer,.gb-star{transition:none;animation:none}}
