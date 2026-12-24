@@ -9,14 +9,10 @@
 #             the static files; Stripe keys go in as Pages secrets when STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY exist.
 name: Deploy to Cloudflare Pages
 
+# PUBLISH HOLD 2026-12-24: starts only by hand. Joseph asked that nothing goes public before his one click, so the
+# push and schedule triggers were taken off. The version with its old triggers is in .github/held-triggers/2026-12-24/deploy-cloudflare-pages.yml
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  # Every 2 hours, so the first deploy happens by itself once the Cloudflare secrets are added (no manual run needed).
-  # A run whose commit is already the live production deployment does nothing.
-  schedule:
-    - cron: "41 */2 * * *"
 
 concurrency:
   group: cloudflare-pages-seowebandvideo

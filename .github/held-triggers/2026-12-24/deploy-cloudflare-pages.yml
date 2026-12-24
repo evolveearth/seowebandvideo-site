@@ -1,0 +1,83 @@
+# DOES: Puts seowebandvideo.com live from this repo with no chat, sign-in or n8n in the loop. On every push to main
+#       (and on demand) it uploads the site files to the Cloudflare Pages project "seowebandvideo" as a production
+#       deployment. Cloudflare keeps every earlier deployment, so any one can be rolled back in one click.
+# IN:   GitHub secrets CLOUDFLARE_API_TOKEN (Account > Cloudflare Pages > Edit) and CLOUDFLARE_ACCOUNT_ID,
+#       set once at the evolveearth organization level so every site repo shares them.
+# OUT:  a production deployment on seowebandvideo.pages.dev / seowebandvideo.com, then a live check of the home page.
+# Added 2026-12-19 by claude-opus-5-5 (5-communications thread "Unblock every site").
+# 2026-12-19: functions/ (free AI check, on-site checkout) deploy as Pages Functions from ./functions and are kept out of
+#             the static files; Stripe keys go in as Pages secrets when STRIPE_SECRET_KEY / STRIPE_PUBLISHABLE_KEY exist.
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Every 2 hours, so the first deploy happens by itself once the Cloudflare secrets are added (no manual run needed).
+  # A run whose commit is already the live production deployment does nothing.
+  schedule:
+    - cron: "41 */2 * * *"
+
+concurrency:
+  group: cloudflare-pages-seowebandvideo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stop quietly until the Cloudflare secrets exist
+        id: gate
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$TOKEN" ] || [ -z "$ACCOUNT" ]; then
+            echo "CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID not set yet: nothing deployed."
+            echo "ready=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            live=$(curl -fsS -H "Authorization: Bearer $TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects/seowebandvideo/deployments?env=production&per_page=1" \
+              | python3 -c "import sys,json; r=json.load(sys.stdin).get('result') or [{}]; print(((r[0].get('deployment_trigger') or {}).get('metadata') or {}).get('commit_hash',''))" 2>/dev/null || true)
+            if [ "$live" = "${{ github.sha }}" ]; then
+              echo "Commit ${{ github.sha }} is already the live production deployment: nothing to do."
+              echo "ready=no" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "ready=yes" >> "$GITHUB_OUTPUT"
+      - name: Copy only the site files
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'functions' ./ /tmp/site/
+      - name: Give the checkout its Stripe keys (only if the GitHub secrets exist)
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SK: ${{ secrets.STRIPE_SECRET_KEY }}
+          PK: ${{ secrets.STRIPE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SK" ] && [ -n "$PK" ]; then
+            printf '%s' "$SK" | npx --yes wrangler@3 pages secret put STRIPE_SECRET_KEY --project-name=seowebandvideo
+            printf '%s' "$PK" | npx --yes wrangler@3 pages secret put STRIPE_PUBLISHABLE_KEY --project-name=seowebandvideo
+          else
+            echo "Stripe keys not in GitHub secrets yet: cart saves order requests instead of charging."
+          fi
+      - name: Upload to Cloudflare Pages (production)
+        if: steps.gate.outputs.ready == 'yes'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 pages deploy /tmp/site --project-name=seowebandvideo --branch=main --commit-hash="${{ github.sha }}" --commit-dirty=true
+      - name: Check the live home page answers
+        if: steps.gate.outputs.ready == 'yes'
+        run: |
+          sleep 20
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://seowebandvideo.com/)
+          echo "seowebandvideo.com answered $code"
+          test "$code" = "200"

@@ -8,12 +8,9 @@
 # workflows, hence the schedule; a run whose version is already live stops at the check.
 name: Deploy global blog (Cloudflare sites)
 
+# PUBLISH HOLD 2026-12-24: starts only by hand. Joseph asked that nothing goes public before his one click, so the
+# push and schedule triggers were taken off. The version with its old triggers is in .github/held-triggers/2026-12-24/deploy-global-blog.yml
 on:
-  push:
-    branches: [main]
-    paths: ["global-blog-worker/**", ".github/workflows/deploy-global-blog.yml"]
-  schedule:
-    - cron: "41 */2 * * *"
   workflow_dispatch:
 
 concurrency:
